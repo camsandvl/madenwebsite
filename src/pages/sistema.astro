@@ -1,0 +1,82 @@
+---
+// Living reference of the design system. Values: src/styles/tokens.css. Sources: docs/design-system.md.
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PieceCard from '../components/PieceCard.astro';
+import Stores from '../components/Stores.astro';
+import { pieces } from '../data/pieces';
+const colors = [
+  ['page', 'Marfil', '#F7F5EF', 'Fondo de todas las páginas'],
+  ['surface', 'Gris cálido claro', '#E7E4DC', 'Bloques y fondos de producto'],
+  ['text', 'Café nogal', '#41301D', 'Títulos, texto, botones principales'],
+  ['action-hover', 'Café nogal oscuro', '#2A1F12', 'Botón principal al pasar el cursor'],
+  ['muted', 'Nogal claro', '#7C5B3D', 'Bloques destacados, menú inactivo, texto secundario'],
+  ['accent', 'Verde oliva apagado', '#9A9B56', 'Línea del menú activo, íconos, viñetas, NUEVO'],
+  ['label-on-dark', 'Lino', '#EEE2BA', 'Etiquetas sobre fondos nogal'],
+  ['line', 'Gris cálido', '#B8B0A3', 'Bordes'],
+  ['header-line', 'Línea del encabezado', '#DBD6CD', 'Encabezado y filas'],
+  ['on-accent', 'Gris carbón', '#2B2B2B', 'Texto sobre oliva'],
+];
+const type = [
+  ['display', 'Título principal', 'Cormorant Garamond Medium'],
+  ['title-catalog', 'Título de catálogo', 'Cormorant Garamond Medium'],
+  ['title-piece', 'Título de mueble', 'Cormorant Garamond Medium'],
+  ['title', 'Título de sección', 'Cormorant Garamond Medium'],
+  ['sub', 'Subtítulo', 'Cormorant Garamond Medium'],
+  ['card', 'Nombre de mueble', 'Cormorant Garamond Medium'],
+  ['lead', 'Texto de apoyo', 'Inter Light'],
+  ['body', 'Texto de cuerpo', 'Inter Light'],
+  ['secondary', 'Texto secundario', 'Inter Light'],
+  ['small', 'Ruta y notas', 'Inter Light'],
+];
+---
+<Base title="Muebles Maden: sistema de diseño" bare>
+  <div class="wrap section sys">
+    <div class="stack">
+      <img src="/brand/maden-imagotipo.png" alt="Muebles Maden" class="logo" width="185" height="46" />
+      <h1>Sistema de diseño</h1>
+      <p class="lead">Valores en <code>src/styles/tokens.css</code>. Fuente de cada valor: <code>docs/design-system.md</code> y la guía del diseñador en <code>design/</code>.</p>
+    </div>
+
+    <section><h2 class="sub">Color</h2>
+      <ul class="grid-4">{colors.map(([k, n, hex, use]) => <li class="stack"><div class="sw" style={`background:var(--color-${k})`}></div><strong>{n}</strong><span class="secondary">{hex} · <code>--color-{k}</code></span><span class="secondary muted">{use}</span></li>)}</ul>
+      <p class="secondary">El oliva y el gris cálido nunca se usan para texto pequeño sobre fondos claros.</p>
+    </section>
+
+    <section><h2 class="sub">Texto</h2>
+      {type.map(([k, n, f]) => <div class="row"><span class="secondary muted">{n} · {f} · <code>--text-{k}</code></span><p class={k === 'display' || k.startsWith('title') || k === 'sub' || k === 'card' ? 'serif' : ''} style={`font-size:var(--text-${k})`}>Calidad que transforma espacios</p></div>)}
+      <div class="row"><span class="secondary muted">Etiqueta · Inter Medium, mayúsculas</span><p class="label">Muebles Maden · Desde 1985</p></div>
+    </section>
+
+    <section><h2 class="sub">Botones y enlaces</h2>
+      <div class="actions"><a class="btn" href="/sistema">Principal</a><a class="btn alt" href="/sistema">Secundario</a><span class="link">Ver detalle →</span><span class="dato">Dato por confirmar</span></div>
+      <div class="band actions"><span>Sobre nogal claro</span><a class="btn on-band" href="/sistema">Botón sobre banda</a></div>
+      <p class="secondary muted">Foco de teclado: contorno oliva de 2 px. Pruébalo con la tecla Tab.</p>
+    </section>
+
+    <section><h2 class="sub">Filtros y etiquetas</h2>
+      <div class="actions"><span class="pill on">Todos</span><span class="pill">Sala</span><span class="pill">Comedor</span><span class="tag">Exclusivo</span><span class="tag new">Nuevo</span></div>
+    </section>
+
+    <section><h2 class="sub">Foto y mueble</h2>
+      <div class="grid-3"><div class="ph"><Photo label="Espacio para fotografía" note="Fotografía del mueble sobre fondo neutro." size="1240 × 840 px" /></div><PieceCard item={pieces[0]} /><PieceCard item={pieces.find((p) => p.featured)!} /></div>
+    </section>
+
+    <section><h2 class="sub">Tiendas</h2><Stores /></section>
+  </div>
+</Base>
+<style>
+  .sys { display: grid; gap: var(--space-6); }
+  .sys > section { display: grid; gap: var(--space-3); }
+  .logo { height: var(--logo-h); width: auto; }
+  .sub { font-size: var(--text-sub); }
+  .sw { width: 100%; height: var(--photo-thumb); border: var(--border); }
+  .row { display: grid; gap: var(--space-1); padding-block: var(--space-2); border-bottom: var(--border-soft); }
+  .row p { max-width: none; line-height: var(--leading-heading); }
+  .serif { font-family: var(--font-heading); font-weight: var(--weight-heading); }
+  .band { padding: var(--pad-band-y) var(--pad-band-x); background: var(--color-band); color: var(--color-on-action); justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; min-height: var(--filter-h); padding: 0 var(--filter-pad-x); border: var(--border); border-radius: var(--radius-pill); font-size: var(--text-ui); }
+  .pill.on { background: var(--color-action); border-color: var(--color-action); color: var(--color-on-action); }
+  .ph { height: var(--photo-card-h); }
+  .ph > :global(.photo) { height: 100%; }
+</style>

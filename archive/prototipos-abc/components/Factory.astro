@@ -1,0 +1,36 @@
+---
+// Option C: the factory today, drawn as a floor plan
+const areas = [
+  { id: 'bodega', name: 'Materia prima', text: 'Recibimos y revisamos cada lote de madera.' },
+  { id: 'corte', name: 'Corte', text: 'Sierras y enchapadoras trabajan a medida exacta.' },
+  { id: 'armado', name: 'Armado', text: 'El área más grande. Aquí las piezas se vuelven muebles.' },
+  { id: 'acabado', name: 'Acabado', text: 'Lijado, color y sellado, en un espacio sin polvo.' },
+  { id: 'despacho', name: 'Despacho', text: 'Revisión final, empaque y salida en nuestros camiones.' },
+];
+---
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2>La fábrica hoy</h2><p class="lead muted">Todo el catálogo se hace en un mismo lugar, de la tabla al camión.</p></div>
+    <ol class="plan">{areas.map((a, i) => <li style={`--area:${a.id}`}><h3>{i + 1}. {a.name}</h3><p>{a.text}</p></li>)}</ol>
+    <dl>
+      <div><dt>muebles al mes</dt><dd class="dato">1,000</dd></div>
+      <div><dt>personas</dt><dd class="dato">50</dd></div>
+      <div><dt>metros cuadrados</dt><dd class="dato">2,500</dd></div>
+      <div><dt>camiones propios</dt><dd class="dato">4</dd></div>
+    </dl>
+    <a class="link" href="/c/nosotros">Conoce más de Maden</a>
+  </div>
+</section>
+<style>
+  .plan { display: grid; gap: var(--space-1); }
+  .plan li { display: grid; gap: 0.25rem; align-content: end; padding: var(--space-3); background: var(--color-photo); border-radius: var(--radius); }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); padding-block: var(--space-4); }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dd { font: var(--weight-heading) var(--text-xl)/1.2 var(--font-heading); }
+  dt { color: var(--color-muted); }
+  @media (min-width: 56rem) {
+    .plan { grid-template: "bodega armado armado acabado" 13rem "corte armado armado despacho" 13rem / 1fr 1fr 1fr 1fr; }
+    .plan li { grid-area: var(--area); }
+    dl { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

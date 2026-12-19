@@ -1,0 +1,14 @@
+---
+import { wa } from '../data/site';
+interface Props { title?: string; text?: string }
+const { title = '¿Tienes una pregunta?', text = 'Cuéntanos qué buscas. Con gusto te orientamos.' } = Astro.props;
+---
+<section class="section deep">
+  <div class="wrap contact">
+    <div class="stack"><h2>{title}</h2><p class="muted lead">{text}</p></div>
+    <a class="btn" href={wa()} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+</section>
+<style>
+  .contact { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; }
+</style>

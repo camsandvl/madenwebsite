@@ -1,0 +1,31 @@
+---
+// What we make: the approved layout, a small furniture illustration beside each room (no photo tiles).
+// Three lines, as the owner asked: comedores, dormitorios, roperos y clósets.
+import RoomArt from './RoomArt.astro';
+const lines = [
+  { href: '/catalogo?espacio=comedor', name: 'Comedores', kind: 'comedor', text: 'Mesas y sillas de cuatro a ocho puestos.' },
+  { href: '/catalogo?espacio=dormitorio', name: 'Dormitorios', kind: 'cama', text: 'Camas, cómodas y recámaras completas.' },
+  { href: '/catalogo?espacio=dormitorio', name: 'Roperos y clósets', kind: 'closet', text: 'Para guardar todo, en varios tamaños y acabados.' },
+] as const;
+---
+<section class="section wrap" id="muebles">
+  <div class="head"><h2>Lo que hacemos</h2></div>
+  <ul>
+    {lines.map((l) => (
+      <li><a href={l.href}>
+        <RoomArt kind={l.kind} />
+        <h3>{l.name}</h3>
+        <p class="secondary muted">{l.text}</p>
+      </a></li>
+    ))}
+  </ul>
+</section>
+<style>
+  ul { display: grid; gap: var(--space-3) var(--gap-cols); }
+  a { display: grid; grid-template-columns: calc(var(--photo-thumb) + var(--space-2)) 1fr; grid-template-rows: auto auto; column-gap: var(--space-2); align-items: center; text-decoration: none; }
+  a :global(.art) { grid-row: span 2; }
+  h3 { align-self: end; }
+  p { align-self: start; }
+  a:hover h3 { text-decoration: underline; }
+  @media (min-width: 1024px) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

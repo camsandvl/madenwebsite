@@ -1,0 +1,83 @@
+/* MUEBLES MADEN: SHARED PIECES. Values live in tokens.css; sources in docs/design-system.md */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--color-page); color: var(--color-text);
+  font-family: var(--font-body); font-weight: var(--weight-light); font-size: var(--text-body); line-height: var(--leading-body);
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--weight-heading); font-style: normal; line-height: var(--leading-heading); text-wrap: balance; }
+h1, h2 { font-size: var(--text-title); }
+h3 { font-size: var(--text-card); }
+strong, b { font-weight: var(--weight-medium); }
+p { max-width: var(--text-width); text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: var(--line); text-underline-offset: 0.2em; }
+img { max-width: 100%; }
+:focus-visible { outline: var(--focus); outline-offset: var(--focus-w); }
+
+/* Layout */
+.wrap { width: 100%; max-width: calc(var(--page-width) + 2 * var(--page-margin)); margin-inline: auto; padding-inline: var(--page-margin); }
+.section { padding-block: var(--section-pad); }
+.surface { background: var(--color-surface); }
+.stack { display: grid; gap: var(--space-2); justify-items: start; align-content: start; }
+.stack-l { display: grid; gap: var(--space-3); justify-items: start; align-content: start; }
+.head { display: grid; gap: var(--space-2); justify-items: start; margin-bottom: var(--head-gap); }
+.head.center { justify-items: center; text-align: center; }
+.head.center p { margin-inline: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.split { display: grid; gap: var(--space-5); align-items: center; }
+.grid-3, .grid-4 { display: grid; gap: var(--space-5) var(--gap-cols); }
+.grid-4 { gap: var(--space-5) var(--gap-cols-4); }
+@media (min-width: 768px) {
+  .split { grid-template-columns: 1fr 1fr; gap: var(--gap-cols); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Text */
+.label { font-family: var(--font-body); font-size: var(--text-label); font-weight: var(--weight-medium); line-height: var(--leading-body); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.lead { font-size: var(--text-lead); }
+.secondary { font-size: var(--text-secondary); }
+.muted { color: var(--color-muted); }
+.link { font-size: var(--text-ui); font-weight: var(--weight-medium); text-decoration: underline; }
+
+/* Buttons (guide: Botones) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: var(--btn-h); padding: 0 var(--btn-pad-x);
+  border: var(--line) solid var(--color-action); border-radius: var(--radius);
+  background: var(--color-action); color: var(--color-on-action);
+  font-family: var(--font-body); font-size: var(--text-ui); font-weight: var(--weight-medium); line-height: 1.25;
+  text-decoration: none; text-align: center; cursor: pointer;
+}
+.btn:hover { background: var(--color-action-hover); border-color: var(--color-action-hover); }
+.btn.alt { background: transparent; color: var(--color-action); border-color: var(--color-action); }
+.btn.alt:hover { background: var(--color-surface); }
+.btn.on-band { background: var(--color-page); color: var(--color-text); border-color: var(--color-page); }
+.btn.on-band:hover { background: var(--color-surface); border-color: var(--color-surface); }
+@media (max-width: 767.98px) { .actions .btn, .btn.block { width: 100%; } }
+
+/* Product tags (guide: Etiquetas) */
+.tag { display: inline-block; padding: var(--tag-pad-y) var(--tag-pad-x); font-size: var(--text-tag); font-weight: var(--weight-medium); line-height: 1.2; letter-spacing: var(--tracking-tag); text-transform: uppercase; background: var(--color-action); color: var(--color-on-action); }
+.tag.new { background: var(--color-accent); color: var(--color-on-accent); }
+
+/* Prototype only: invented data the owner still has to confirm */
+.dato { text-decoration: underline dotted var(--menu-line) var(--color-text); text-underline-offset: 0.22em; }
+
+[hidden] { display: none !important; }
+
+/* Section intros (owner's choice: subtle and once). The script in Base.astro adds these classes only when motion is
+   allowed; without it nothing is hidden. Titles rise and are uncovered from the top; everything else fades up a little.
+   Items that arrive together get a small stagger (--rv-d). When an item has arrived its classes are removed. */
+.rv { opacity: 0; transform: translateY(var(--space-3)); }
+.rv-title { opacity: 0; transform: translateY(var(--space-2)); }
+.rv.in, .rv-title.in {
+  opacity: 1; transform: none;
+  transition: opacity 0.8s ease var(--rv-d, 0s), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0s);
+}
+/* The curtain runs only once the title is arriving: a title clipped while waiting would never count as on screen */
+.rv-title.in { animation: rv-uncover 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0s) both; }
+@keyframes rv-uncover { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -25% 0); } }

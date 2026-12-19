@@ -1,0 +1,51 @@
+---
+// Flat furniture illustrations (from the approved prototype), drawn in nogal claro on the light surface.
+// "cut" shapes are drawn in the background color to carve doors, drawers and cushions.
+// "Se dibujan" (owner's choice): when an illustration scrolls into view its outline draws itself like a sketch, then
+// the color fills in and the cuts appear. Without JavaScript or with reduced motion the drawing simply shows.
+interface Props { kind: 'comedor' | 'cama' | 'closet'; class?: string }
+const { kind, class: cls } = Astro.props;
+const art: Record<Props['kind'], string> = {
+  comedor: '<path d="M40 60h120v9H40zM52 69h7v51h-7zM141 69h7v51h-7z"/><path d="M14 36h6v84h-6zM20 82h26v6H20zM40 88h6v32h-6zM180 36h6v84h-6zM154 82h26v6h-26zM154 88h6v32h-6z"/>',
+  cama: '<path d="M34 26h132v50H34zM24 82h152v30H24zM28 112h8v10h-8zM164 112h8v10h-8z"/><path class="cut" d="M44 78v-14h50v14M106 78v-14h50v14M24 94h152" stroke-width="3"/>',
+  closet: '<path d="M46 8h108v112H46zM50 120h8v4h-8zM142 120h8v4h-8z"/><path class="cut" d="M46 32h108M82 8v112M118 8v112M77 70v10M113 70v10M123 70v10" stroke-width="2"/>',
+};
+// pathLength="1" lets one dash cover each whole outline, whatever its real length
+const svg = art[kind].replaceAll('<path ', '<path pathLength="1" ');
+---
+<div class:list={['art', cls]} aria-hidden="true" data-draw><svg viewBox="0 0 200 140" set:html={svg} /></div>
+<style>
+  .art { display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--color-surface); border-radius: var(--radius); }
+  svg { width: 72%; fill: var(--color-muted); }
+  svg :global(.cut) { fill: none; stroke: var(--color-surface); }
+
+  /* Before it draws (set by the script only): outline hidden, no fill, cuts hidden */
+  .art:global(.armed) svg :global(path:not(.cut)) {
+    fill-opacity: 0; stroke: var(--color-muted); stroke-width: 1.5; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+  }
+  .art:global(.armed) svg :global(.cut) { opacity: 0; }
+  /* Drawn: the pencil line runs round the outline, then the color fills in and the cuts appear
+     (the transitions live here, so getting ready happens at once and only the drawing is animated) */
+  .art:global(.drawn) svg :global(path:not(.cut)) {
+    stroke-dashoffset: 0; fill-opacity: 1;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.25, 1) var(--delay, 0s), fill-opacity 0.6s ease calc(var(--delay, 0s) + 1.3s);
+  }
+  .art:global(.drawn) svg :global(.cut) { opacity: 1; transition: opacity 0.4s ease calc(var(--delay, 0s) + 1.6s); }
+</style>
+<script>
+  // Draw each illustration once, when it scrolls into view; ones that arrive together draw one after another
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const arts = [...document.querySelectorAll<HTMLElement>('[data-draw]')];
+    arts.forEach((a) => a.classList.add('armed'));
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        const a = e.target as HTMLElement;
+        a.style.setProperty('--delay', `${i * 0.3}s`);
+        requestAnimationFrame(() => a.classList.add('drawn'));
+        io.unobserve(a);
+      });
+    }, { threshold: 0.4 });
+    arts.forEach((a) => io.observe(a));
+  }
+</script>

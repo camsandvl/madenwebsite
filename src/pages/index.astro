@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroComedor from '../components/HeroComedor.astro';
+import PieceCard from '../components/PieceCard.astro';
+import Letter from '../components/Letter.astro';
+import Quality from '../components/Quality.astro';
+import WhatWeMake from '../components/WhatWeMake.astro';
+import Stores from '../components/Stores.astro';
+import Contact from '../components/Contact.astro';
+import { pieces } from '../data/pieces';
+---
+<Base title="Muebles Maden" heroLogo>
+  <HeroComedor />
+
+  <section class="section wrap">
+    <div class="head"><p class="label">Del taller</p><h2>Algunas de nuestras piezas</h2></div>
+    <div class="grid-3">{pieces.filter((p) => p.featured).map((p) => <PieceCard item={p} />)}</div>
+    <p class="more"><a class="btn alt" href="/catalogo">Ver el catálogo</a></p>
+  </section>
+
+  <Letter />
+  <Quality />
+  <WhatWeMake />
+
+  <section class="section wrap tiendas" id="tiendas">
+    <h2>Las tiendas que confían en nosotros</h2>
+    <Stores />
+  </section>
+
+  <Contact />
+</Base>
+<style>
+  .tiendas { display: grid; gap: var(--head-gap); }
+  @media (min-width: 1024px) { .tiendas { grid-template-columns: 1fr auto; gap: var(--gap-cols); align-items: end; } .tiendas h2 { max-width: calc(var(--text-width) - var(--space-6)); } }
+  .more { display: flex; justify-content: center; max-width: none; margin-top: var(--space-5); }
+  @media (max-width: 767.98px) { .more .btn { width: 100%; } }
+</style>

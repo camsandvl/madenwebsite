@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Stores from '../../components/Stores.astro';
+import Letter from '../../components/Letter.astro';
+import Contact from '../../components/Contact.astro';
+const steps = [
+  { name: 'La madera', kind: 'madera', text: 'Todo empieza al escoger. Revisamos la veta, la humedad y los nudos antes de aceptar una tabla.' },
+  { name: 'El corte', kind: 'taller', text: 'Cada pieza se corta a su medida exacta. Un milímetro de más hoy es una puerta que no cierra mañana.' },
+  { name: 'El armado', kind: 'closet', text: 'Unimos, ajustamos y probamos. Si una silla se mueve, regresa a la mesa de trabajo.' },
+  { name: 'El acabado', kind: 'comoda', text: 'Lijamos, teñimos y sellamos por capas, hasta que la superficie se siente suave al pasar la mano.' },
+  { name: 'La entrega', kind: 'camion', text: 'Revisamos cada mueble una última vez y sale en nuestros camiones hacia las tiendas.' },
+];
+const lines = [
+  { name: 'Comedor', kind: 'comedor', text: 'Mesas y sillas de cuatro a ocho puestos' },
+  { name: 'Sala', kind: 'tv', text: 'Modulares, libreras y mesas de centro' },
+  { name: 'Dormitorio', kind: 'cama', text: 'Camas, clósets, roperos y cómodas' },
+];
+const people = [
+  { role: 'Carpintero, 15 años en Maden', quote: 'Cuando veo un comedor nuestro en una tienda, reconozco cuál pasó por mis manos.' },
+  { role: 'Encargada de acabados, 8 años en Maden', quote: 'El color es lo primero que la gente nota. Por eso no me gusta correr.' },
+  { role: 'Cortador, 11 años en Maden', quote: 'Mi papá me enseñó a medir dos veces. Aquí aprendí a medir tres.' },
+];
+---
+<Base title="Maden: hecho en Guatemala" option="b">
+  <section class="hero">
+    <div class="hero-text stack-l">
+      <h1>Detrás de cada mueble hay un taller guatemalteco</h1>
+      <p class="lead muted">Desde <span class="dato">1998</span> hacemos comedores, salas y dormitorios para las familias de nuestro país.</p>
+      <div class="actions"><a class="btn" href="/b/nosotros">Conócenos</a><a class="link" href="/b/muebles">Ver los muebles</a></div>
+    </div>
+    <Photo kind="taller" ratio="auto" label="Video o foto: manos trabajando la madera" class="hero-photo" />
+  </section>
+
+  <section class="wrap" aria-label="Maden en números">
+    <dl>
+      <div><dt>años de oficio</dt><dd class="dato">28</dd></div>
+      <div><dt>personas en el taller</dt><dd class="dato">50</dd></div>
+      <div><dt>muebles al año</dt><dd class="dato">12,000</dd></div>
+      <div><dt>cadenas de tiendas nos venden</dt><dd>3</dd></div>
+    </dl>
+  </section>
+
+  <Letter />
+
+  <section class="section wrap process">
+    <div class="stack sticky"><h2>Cómo nace un mueble</h2><p class="muted">Cinco pasos y muchas manos, todo bajo el mismo techo.</p></div>
+    <ol>
+      {steps.map((s, i) => (
+        <li><Photo kind={s.kind} ratio="4 / 3" label={`Foto: ${s.name.toLowerCase()}`} /><div class="stack"><h3>{i + 1}. {s.name}</h3><p class="muted">{s.text}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap lines-wrap">
+    <div class="head"><h2>Lo que hacemos</h2></div>
+    <ul class="lines">
+      {lines.map((l) => (
+        <li><a href={`/b/muebles#${l.name.toLowerCase()}`}><Photo kind={l.kind} ratio="3 / 2" /><strong>{l.name}</strong><span class="muted">{l.text}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap">
+      <div class="head"><h2>Las manos de Maden</h2></div>
+      <ul class="grid-3">
+        {people.map((p) => (
+          <li class="stack"><Photo kind="persona" ratio="4 / 5" label="Foto: retrato en su puesto de trabajo" /><blockquote class="lead dato">“{p.quote}”</blockquote><p class="small"><strong class="dato">Nombre y apellido</strong><br /><span class="muted dato">{p.role}</span></p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="head"><h2>Las tiendas que confían en nosotros</h2><p class="lead muted">Encuentra nuestros muebles en sus sucursales de todo el país.</p></div>
+    <Stores />
+  </section>
+  <Contact title="Con gusto te atendemos" text="Escríbenos para saber más de nuestro trabajo o de un mueble." />
+</Base>
+<style>
+  .hero { display: grid; }
+  .hero-text { padding: var(--space-section) var(--page-margin); align-content: center; }
+  .hero :global(.hero-photo) { min-height: 20rem; }
+  @media (min-width: 60rem) { .hero { grid-template-columns: 1fr 1fr; min-height: min(80vh, 46rem); } .hero-text { padding-left: max(var(--page-margin), calc((100vw - var(--page-width)) / 2)); padding-right: var(--space-5); } }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); padding-block: var(--space-4); }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dd { font: var(--weight-heading) var(--text-xl)/1.2 var(--font-heading); }
+  dt { color: var(--color-muted); }
+  @media (min-width: 48rem) { dl { grid-template-columns: repeat(4, 1fr); } }
+  .process { display: grid; gap: var(--space-4); }
+  .process ol { display: grid; gap: var(--space-4); }
+  .process li { display: grid; gap: var(--space-2); }
+  @media (min-width: 40rem) { .process li { grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: center; } }
+  @media (min-width: 60rem) { .process { grid-template-columns: 1fr 2fr; gap: var(--space-5); } .sticky { position: sticky; top: 8rem; align-self: start; } }
+  .lines-wrap { padding-top: 0; }
+  .lines { display: grid; gap: var(--space-3); }
+  .lines a { display: grid; grid-template-columns: 7rem 1fr; column-gap: var(--space-2); text-decoration: none; }
+  .lines a :global(.photo) { grid-row: span 2; }
+  .lines strong { align-self: end; font: var(--weight-heading) var(--text-l)/1.3 var(--font-heading); }
+  .lines a:hover strong { text-decoration: underline; }
+  @media (min-width: 56rem) { .lines { grid-template-columns: repeat(3, 1fr); } }
+</style>

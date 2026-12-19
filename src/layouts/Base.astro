@@ -1,0 +1,193 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { nav, wa } from '../data/site';
+// heroLogo: the hero shows the logo as its title, so the header stays hidden until the reader scrolls past the hero
+interface Props { title: string; bare?: boolean; heroLogo?: boolean; description?: string }
+const { title, bare = false, heroLogo = false, description = 'Muebles Maden. Calidad que transforma espacios. Muebles hechos en Guatemala desde 1985.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
+---
+<!doctype html>
+<html lang="es-GT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/inter/Inter-Light.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-garamond/CormorantGaramond-Medium.woff" as="font" type="font/woff" crossorigin />
+    <title>{title}</title>
+  </head>
+  <body>
+    {!bare && <>
+      <header class:list={{ 'over-hero': heroLogo }}>
+        <div class="wrap bar">
+          <a class="brand" href="/"><img src="/brand/maden-imagotipo.png" alt="Muebles Maden" width="185" height="46" /></a>
+          <nav class="wide" aria-label="Principal">
+            {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+          <details class="menu">
+            <summary aria-label="Menú"><span></span><span></span><span></span></summary>
+            <nav aria-label="Principal, móvil">{nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
+          </details>
+        </div>
+      </header>
+    </>}
+    <main><slot /></main>
+    {!bare && <>
+      <footer>
+        <div class="wrap foot">
+          <div class="stack">
+            <img class="foot-logo" src="/brand/maden-imagotipo.png" alt="Muebles Maden" width="129" height="32" />
+            <p class="secondary muted">Calidad que transforma espacios. Hechos en Guatemala desde 1985.</p>
+          </div>
+          <nav aria-label="Pie de página"><h3 class="label">Sitio</h3>{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+          <div class="col"><h3 class="label">Contacto</h3>
+            <a href={wa()} target="_blank" rel="noopener">WhatsApp</a>
+            <span class="dato">info@maden.example</span>
+            <span class="dato">Ciudad de Guatemala</span>
+          </div>
+        </div>
+      </footer>
+      <a class="float" href={wa()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      </a>
+    </>}
+    <script>
+      // Header hidden over a logo hero: it slides in once the hero has scrolled away
+      const over = document.querySelector<HTMLElement>('header.over-hero');
+      const logoHero = document.querySelector<HTMLElement>('[data-hero]');
+      if (over && logoHero) {
+        const show = () => over.classList.toggle('shown', logoHero.getBoundingClientRect().bottom <= over.offsetHeight);
+        addEventListener('scroll', show, { passive: true });
+        addEventListener('resize', show);
+        show();
+      } else over?.classList.add('shown');
+      const menu = document.querySelector<HTMLDetailsElement>('details.menu');
+      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const headerH = () => document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+
+      // Links to a section of this page: a long native smooth scroll runs through the hero and plays its
+      // assembly animation on the way. Jump most of the distance instantly, then glide only the last stretch.
+      document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((a) => a.addEventListener('click', (ev) => {
+        const url = new URL(a.href);
+        if (url.pathname !== location.pathname || !url.hash) return;
+        const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (!target) return;
+        ev.preventDefault();
+        const end = target.getBoundingClientRect().top + scrollY - headerH();
+        const glide = innerHeight / 3;
+        if (still.matches) scrollTo({ top: end, behavior: 'instant' });
+        else {
+          if (Math.abs(end - scrollY) > glide) scrollTo({ top: end - Math.sign(end - scrollY) * glide, behavior: 'instant' });
+          scrollTo({ top: end, behavior: 'smooth' });
+        }
+        history.pushState(null, '', url.hash);
+        spy();
+      }));
+
+      // On the home page, the menu marks the section being read (Nosotros, Nuestra calidad, Dónde comprar), Inicio above them.
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('header nav a')];
+      const sections = links
+        .map((a) => new URL(a.href))
+        .filter((u) => u.pathname === location.pathname && u.hash)
+        .map((u) => document.getElementById(u.hash.slice(1)))
+        .filter((el): el is HTMLElement => !!el);
+      function spy() {
+        if (!sections.length) return;
+        const line = headerH() + innerHeight / 4;
+        const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+        let current = atEnd ? sections[sections.length - 1] : undefined;
+        if (!current) for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s;
+        const href = current ? `/#${current.id}` : '/';
+        links.forEach((a) => a.getAttribute('href') === href ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      }
+      if (sections.length) {
+        let queued = false;
+        addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; spy(); }); } }, { passive: true });
+        addEventListener('resize', spy);
+        spy();
+      }
+
+      // Section intros: each title, line, card and block fades in once as it scrolls into view (see .rv in base.css).
+      // The hero and the letter have their own intros.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const groups = ['ul', 'ol', '.grid-3', '.head', '.stack', '.copy', '.foot'];
+        const targets: HTMLElement[] = [];
+        const collect = (el: Element) => {
+          if (el.matches('h2')) { el.classList.add('rv-title'); targets.push(el as HTMLElement); return; }
+          if (el.matches(groups.join(','))) { [...el.children].forEach(collect); return; }
+          el.classList.add('rv'); targets.push(el as HTMLElement);
+        };
+        document.querySelectorAll('main section.section:not([data-hero]):not([data-letter])').forEach((sec) => [...sec.children].forEach(collect));
+        const io = new IntersectionObserver((entries) => {
+          entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+            const el = e.target as HTMLElement;
+            el.style.setProperty('--rv-d', `${Math.min(i, 5) * 0.09}s`);
+            requestAnimationFrame(() => el.classList.add('in'));
+            const done = (ev: TransitionEvent) => {
+              if (ev.target !== el || ev.propertyName !== 'transform') return;
+              el.classList.remove('rv', 'rv-title', 'in'); el.style.removeProperty('--rv-d');
+              el.removeEventListener('transitionend', done);
+            };
+            el.addEventListener('transitionend', done);
+            io.unobserve(el);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: var(--color-page); border-bottom: var(--border-soft); }
+  /* Over a logo hero the header is fixed and slides out of view; it comes back after the hero, or when focused by keyboard */
+  header.over-hero { position: fixed; left: 0; right: 0; transform: translateY(-100%); transition: transform 0.3s; }
+  header.over-hero:global(.shown), header.over-hero:focus-within { transform: none; }
+  @media (prefers-reduced-motion: reduce) { header.over-hero { transition: none; } }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: calc(var(--header-h) - var(--line)); }
+  .brand { display: block; line-height: 0; }
+  .brand img { height: var(--logo-h); width: auto; }
+
+  /* Menu (guide: Menú). Inactive nogal claro, active café Medium with olive line */
+  .wide { display: none; gap: var(--gap-menu); }
+  .wide a { padding-block: var(--menu-line-gap); border-bottom: var(--menu-line) solid transparent; color: var(--color-muted); font-size: var(--text-ui); font-weight: var(--weight-regular); line-height: 1.25; text-decoration: none; white-space: nowrap; }
+  .wide a:hover { color: var(--color-text); }
+  .wide a[aria-current] { color: var(--color-text); font-weight: var(--weight-medium); border-color: var(--color-accent); }
+
+  /* Below the desktop menu: three-line button (guide: Responsive) */
+  .menu summary { display: grid; align-content: center; justify-items: center; gap: var(--space-1); width: var(--touch); height: var(--touch); cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary span { display: block; width: var(--space-3); height: var(--menu-line); background: var(--color-text); }
+  .menu nav { position: absolute; inset: 100% 0 auto 0; display: grid; padding: 0 var(--page-margin) var(--space-3); background: var(--color-page); border-bottom: var(--border-soft); }
+  .menu nav a { display: flex; align-items: center; min-height: var(--row-h); border-bottom: var(--border-soft); color: var(--color-muted); font-size: var(--text-ui); font-weight: var(--weight-regular); text-decoration: none; }
+  .menu nav a[aria-current] { color: var(--color-text); font-weight: var(--weight-medium); }
+  @media (min-width: 1024px) { .wide { display: flex; } .menu { display: none; } }
+
+  /* Footer (G4) */
+  footer { padding-block: var(--section-pad); border-top: var(--border-soft); }
+  .foot { display: grid; gap: var(--space-5) var(--gap-cols); }
+  .foot-logo { height: var(--logo-h-min); width: auto; }
+  .foot nav, .col { display: grid; gap: var(--space-1); align-content: start; justify-items: start; font-size: var(--text-secondary); }
+  .foot h3 { margin-bottom: var(--space-1); }
+  .foot a { color: var(--color-muted); text-decoration: none; }
+  .foot a:hover { color: var(--color-text); text-decoration: underline; }
+  .col span { color: var(--color-muted); }
+  @media (min-width: 768px) { .foot { grid-template-columns: 2fr 1fr 1fr; } }
+
+  /* WhatsApp float (owner's decision): a round café button with the WhatsApp glyph in ivory, no green */
+  .float {
+    position: fixed; right: var(--page-margin); bottom: var(--space-3); z-index: 9;
+    display: grid; place-items: center; width: var(--space-6); height: var(--space-6); border-radius: var(--radius-pill);
+    background: var(--color-action); color: var(--color-on-action); box-shadow: var(--shadow-paper);
+    transition: background-color 0.2s;
+  }
+  .float:hover { background: var(--color-action-hover); }
+  .float svg { width: calc(var(--space-4) - var(--space-1) / 2); height: auto; fill: currentColor; }
+  @media (max-width: 767.98px) { .float { right: var(--space-2); bottom: var(--space-2); width: var(--btn-h); height: var(--btn-h); } }
+</style>

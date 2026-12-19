@@ -1,0 +1,23 @@
+---
+// Option B: letter from the owner
+import Photo from './Photo.astro';
+---
+<section class="section surface">
+  <div class="wrap letter">
+    <Photo kind="persona" ratio="4 / 5" label="Foto: retrato del dueño en el taller" />
+    <div class="stack-l">
+      <h2>Una carta de quien empezó Maden</h2>
+      <p class="lead"><span class="dato">Cuando abrí el taller éramos tres personas y una sierra prestada.</span> No tenía un gran plan. Quería hacer muebles que yo pusiera en mi propia casa.</p>
+      <p><span class="dato">El primer comedor lo vendí a una vecina. Años después me contó que sus hijos hicieron todas sus tareas en esa mesa.</span> Ahí entendí que no vendemos madera. Hacemos el lugar donde una familia se sienta.</p>
+      <p>Hoy nuestros muebles llegan a todo el país y ya no conozco a cada cliente. Por eso les pido lo mismo a todos en el taller: que cada pieza salga como si fuera para alguien que conocemos.</p>
+      <p>Esa es mi promesa. Gracias por abrirnos la puerta de su casa.</p>
+      <div><p class="sign dato">Firma</p><p class="small"><strong class="dato">Nombre del dueño</strong><br /><span class="muted">Maden</span></p></div>
+    </div>
+  </div>
+</section>
+<style>
+  .letter { display: grid; gap: var(--space-4); }
+  .letter > :global(.photo) { max-width: 26rem; }
+  .sign { font: italic var(--text-xl)/1.4 Georgia, serif; }
+  @media (min-width: 56rem) { .letter { grid-template-columns: 2fr 3fr; gap: var(--space-5); align-items: start; } }
+</style>

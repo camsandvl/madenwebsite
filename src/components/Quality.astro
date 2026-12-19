@@ -1,0 +1,32 @@
+---
+// "Nuestra calidad": what Maden furniture is made of and how it is backed, from the owner's brochure (features and
+// warranty). The owner chose not to detail the process. Each point is a block styled from screen 02
+// (#E7E4DC, padding 28, Cormorant 26 title, 16px text).
+// Photos: public/calidad/ (web copies, WebP at 1600x1200); originals in design/fotos/calidad/.
+import Photo from './Photo.astro';
+const points: { name: string; photo: string; src?: string; alt?: string; text: string }[] = [
+  { name: 'Estructura y patas de madera', photo: 'la estructura', src: '/calidad/01-estructura.webp', alt: 'Unión de la pata y la estructura de madera de una silla, de cerca', text: 'Para que el mueble tenga firmeza y no se debilite con el uso.' },
+  { name: 'Respaldo de cartón piedra', photo: 'el respaldo', src: '/calidad/02-respaldo.webp', alt: 'Parte trasera de un mueble con su respaldo de cartón piedra', text: 'El mejor material contra la humedad, para proteger el mueble por dentro.' },
+  { name: 'Puertas, costados y entrepaños de MDF', photo: 'puertas y acabado', src: '/calidad/03-puertas.webp', alt: 'Interior de un mueble de madera con entrepaños y una división vertical', text: 'Puertas, costados, entrepaños y divisiones de MDF, para darle al mueble un mejor acabado.' },
+  { name: 'Un año de garantía', photo: 'la garantía', src: '/calidad/04-garantia.webp', alt: 'Una mano sobre la cubierta terminada de una mesa de madera', text: 'Cada mueble tiene garantía de un año por defectos de fabricación, de la madera o de los materiales. Si algo falla, nuestro departamento de servicio lo revisa y lo repara.' },
+];
+---
+<section class="section wrap quality" id="calidad">
+  <div class="stack sticky"><p class="label">Nuestra calidad</p><h2>Hecho para durar</h2><p class="muted">Así están hechos los muebles Maden, y así los respaldamos.</p></div>
+  <ul>
+    {points.map((p) => (
+      <li>
+        <Photo ratio="4 / 3" src={p.src} alt={p.alt} label={`Espacio para foto: ${p.photo}`} note="Foto del mueble o del taller." />
+        <div class="block"><h3>{p.name}</h3><p class="secondary">{p.text}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .quality, ul { display: grid; gap: var(--space-5); }
+  ul { gap: var(--gap-cols); }
+  li { display: grid; }
+  .block { display: grid; gap: var(--space-1); align-content: center; padding: var(--pad-block); background: var(--color-surface); }
+  @media (min-width: 768px) { li { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .quality { grid-template-columns: 1fr 2fr; gap: var(--gap-cols); } .sticky { position: sticky; top: calc(var(--header-h) + var(--space-5)); align-self: start; } }
+</style>

@@ -1,0 +1,24 @@
+---
+import Photo from './Photo.astro';
+import { materials, type Piece } from '../data/pieces';
+import { stores, wa } from '../data/site';
+interface Props { item: Piece; mode?: 'store' | 'page' | 'plain'; ratio?: string }
+const { item, mode = 'page', ratio = '1 / 1' } = Astro.props;
+const href = `/c/catalogo/${item.slug}`;
+const first = item.stores[0] && stores[item.stores[0]];
+---
+<article class="card">
+  <Photo kind={item.kind} ratio={ratio} label="Foto del mueble" />
+  <h3>{mode === 'page' ? <a href={href}>{item.name}</a> : item.name}</h3>
+  <p class="muted small">{materials[item.material]}</p>
+  {mode === 'store' && (first
+    ? <a class="link small" href={first.url} target="_blank" rel="noopener">{`Ver en ${first.name}`}</a>
+    : <a class="link small" href={wa(`Hola, me interesa: ${item.name}.`)} target="_blank" rel="noopener">Preguntar por WhatsApp</a>)}
+</article>
+<style>
+  .card { position: relative; display: grid; gap: 0.25rem; align-content: start; justify-items: start; min-width: 0; }
+  h3 { margin-top: var(--space-1); font-size: var(--text-m); }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ""; position: absolute; inset: 0; }
+  .card:hover h3 a { text-decoration: underline; }
+</style>

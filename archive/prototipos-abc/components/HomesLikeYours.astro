@@ -1,0 +1,22 @@
+---
+// Option C: the thinking behind the range
+import Photo from './Photo.astro';
+const ideas = [
+  { kind: 'comedor', label: 'Foto: comedor en un apartamento', name: 'Cabe en tu casa', text: 'Pensamos en apartamentos, en casas de colonia y en comedores que comparten espacio con la sala. Por eso cuidamos cada centímetro.' },
+  { kind: 'tv', label: 'Foto: niños jugando en la sala', name: 'Aguanta el uso diario', text: 'Tareas, visitas, refacciones y temporada de lluvia. Un mueble es para usarse, no para cuidarse de lejos.' },
+  { kind: 'cama', label: 'Foto: dormitorio con muebles de distintos estilos', name: 'Combina con lo que ya tienes', text: 'Repetimos los mismos tonos en comedor, sala y dormitorio, para que puedas amueblar tu casa poco a poco.' },
+];
+---
+<section class="section surface">
+  <div class="wrap">
+    <div class="head"><h2>Pensado para casas guatemaltecas</h2><p class="lead muted">Antes de hacer un mueble, pensamos en dónde va a vivir.</p></div>
+    <ul>{ideas.map((x) => <li><Photo kind={x.kind} label={x.label} ratio="auto" class="idea-photo" /><div class="stack"><h3>{x.name}</h3><p class="muted">{x.text}</p></div></li>)}</ul>
+  </div>
+</section>
+<style>
+  ul { display: grid; gap: var(--space-4) var(--space-3); }
+  li { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  li :global(.idea-photo) { flex: 1 0 auto; min-height: 15rem; }
+  .stack { gap: 0.25rem; }
+  @media (min-width: 56rem) { ul { grid-template-columns: 3fr 2fr; } li:first-child { grid-row: span 2; } }
+</style>

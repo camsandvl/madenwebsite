@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import MosaicHero from '../../components/MosaicHero.astro';
+import Photo from '../../components/Photo.astro';
+import PieceCard from '../../components/PieceCard.astro';
+import Stores from '../../components/Stores.astro';
+import HomesLikeYours from '../../components/HomesLikeYours.astro';
+import Factory from '../../components/Factory.astro';
+import Contact from '../../components/Contact.astro';
+import { pieces } from '../../data/pieces';
+import { wa } from '../../data/site';
+---
+<Base title="Maden: catálogo de muebles" option="c">
+  <MosaicHero />
+
+  <section class="section wrap">
+    <div class="head"><h2>Lo más nuevo</h2></div>
+    <div class="grid-3">{pieces.filter((p) => p.isNew).map((p) => <PieceCard item={p} ratio="4 / 3" />)}</div>
+  </section>
+
+  <HomesLikeYours />
+
+  <Factory />
+
+  <section class="section surface"><div class="wrap">
+    <div class="head"><h2>Dónde comprar</h2><p class="lead muted">En tres cadenas con sucursales en todo el país.</p></div>
+    <Stores />
+  </div></section>
+
+  <section class="section"><div class="wrap split">
+    <div class="stack"><h2>Llévate el catálogo</h2><p class="lead muted">Todos los muebles con sus medidas, en un PDF para ver con calma o compartir con la familia.</p>
+      <div class="actions"><button class="btn" popovertarget="pdf">Descargar PDF</button><a class="btn alt" href={wa('Mira el catálogo de muebles Maden:')} target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
+      <p id="pdf" popover>El PDF se agregará cuando esté listo el catálogo.</p>
+    </div>
+    <Photo kind="librera" ratio="3 / 2" label="Imagen: portada del catálogo" />
+  </div></section>
+
+  <Contact />
+</Base>
+<style>
+  [popover] { border: var(--border); border-radius: var(--radius); padding: var(--space-4); color: var(--color-text); background: var(--color-page); margin: auto; }
+</style>

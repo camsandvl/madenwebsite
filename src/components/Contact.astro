@@ -1,0 +1,18 @@
+---
+// Contact band, styled from screen 07 (nogal claro band, ivory text, ivory button).
+import { wa } from '../data/site';
+interface Props { title?: string; text?: string }
+const { title = '¿Tienes una pregunta?', text = 'Cuéntanos qué buscas. Con gusto te orientamos.' } = Astro.props;
+---
+<section class="section wrap">
+  <div class="band">
+    <div class="copy"><h2>{title}</h2><p>{text}</p></div>
+    <a class="btn on-band" href={wa()} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+</section>
+<style>
+  .band { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-items: center; justify-content: space-between; padding: var(--pad-band-y) var(--pad-band-x); background: var(--color-band); color: var(--color-on-action); }
+  .copy { display: grid; gap: var(--space-1); }
+  h2 { font-size: var(--text-sub); }
+  @media (max-width: 767.98px) { .band .btn { width: 100%; } }
+</style>

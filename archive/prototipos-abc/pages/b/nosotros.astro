@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Contact from '../../components/Contact.astro';
+const years = [
+  { y: '1998', t: 'Un taller pequeño', d: 'Tres carpinteros, una sierra y los primeros comedores, vendidos a vecinos y conocidos.', confirm: true },
+  { y: '2008', t: 'La primera fábrica', d: 'El taller se queda corto. Nos mudamos a un espacio propio y empezamos a surtir a tiendas.', confirm: true },
+  { y: '2019', t: 'Expomueble', d: 'Llevamos nuestro trabajo a la feria del mueble de Guatemala, junto a más de 100 empresas del país.' },
+  { y: 'Hoy', t: 'En todo el país', d: 'Nuestros muebles se venden en Elektra, Agencias Way y Americana 2000.' },
+];
+const values = [
+  ['Que dure', 'Un mueble acompaña mudanzas, hijos y mascotas. Lo construimos pensando en eso.'],
+  ['Que se pueda comprar', 'Un buen mueble debe estar al alcance de una familia guatemalteca. Por eso vendemos en tiendas cerca de ti.'],
+  ['Que dé orgullo', 'Hay oficio en lo que hacemos. Cuidamos a quienes lo conservan y a quienes lo están aprendiendo.'],
+];
+---
+<Base title="Nosotros | Maden" option="b">
+  <section class="section wrap"><div class="intro"><h1>Hacemos muebles porque nos gusta cómo queda una casa</h1><p class="lead muted">Maden empezó como un <span class="dato">taller familiar</span>. Hoy somos una fábrica de <span class="dato">50 personas</span>, pero seguimos revisando cada pieza como si fuera para nuestra propia sala.</p></div></section>
+  <Photo kind="fabrica" ratio="21 / 9" label="Foto: el equipo completo frente a la fábrica" />
+  <section class="section wrap">
+    <div class="head"><h2>Nuestra historia</h2></div>
+    <ol class="time">
+      {years.map((x) => <li><span class:list={['year', { dato: x.confirm }]}>{x.y}</span><h3>{x.t}</h3><p class="muted"><span class:list={{ dato: x.confirm }}>{x.d}</span></p></li>)}
+    </ol>
+  </section>
+  <section class="section surface"><div class="wrap">
+    <div class="head"><h2>Lo que nos importa</h2></div>
+    <div class="grid-3">{values.map(([t, d]) => <div class="stack"><h3>{t}</h3><p class="muted">{d}</p></div>)}</div>
+  </div></section>
+  <section class="section wrap split">
+    <div class="stack"><h2>El equipo</h2><p class="lead">Cortadores, armadores, pintores, tapiceros y pilotos.</p><p class="muted">Muchos aprendieron el oficio con nosotros y otros lo traen de familia. Todos saben que su trabajo termina en la casa de alguien.</p><a class="btn" href="/b/muebles">Ver lo que hacemos</a></div>
+    <div class="faces">{['Corte', 'Armado', 'Acabado', 'Entrega'].map((x) => <Photo kind="persona" ratio="1 / 1" label={x} />)}</div>
+  </section>
+  <Contact title="Conversemos" text="Cuéntanos qué te gustaría saber de Maden." />
+</Base>
+<style>
+  .intro { display: grid; gap: var(--space-3); }
+  .intro h1 { max-width: 20ch; }
+  .time { display: grid; gap: var(--space-3); }
+  .time li { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: var(--border); }
+  .year { font: var(--weight-heading) var(--text-xl)/1.2 var(--font-heading); }
+  @media (min-width: 48rem) { .time li { grid-template-columns: 1fr 1.5fr 2fr; align-items: baseline; } }
+  .faces { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+</style>

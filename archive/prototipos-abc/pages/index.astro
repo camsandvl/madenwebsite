@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+const list = [
+  { id: 'a', name: 'La vitrina', idea: 'Primero, los muebles.', text: 'Una sola página con las mejores piezas. Ves una que te gusta y sabes dónde comprarla.', facts: ['1 página', '6 piezas destacadas', 'Casi sin mantenimiento'] },
+  { id: 'b', name: 'Hecho por Maden', idea: 'Primero, la empresa.', text: 'El taller, las personas y la historia. Genera confianza y después lleva a las tiendas.', facts: ['4 páginas', 'Unas pocas piezas por línea', 'Poco mantenimiento'] },
+  { id: 'c', name: 'El catálogo', idea: 'Primero, la variedad.', text: 'Todo lo que fabrica Maden en un solo lugar, con medidas, materiales y filtros.', facts: ['4 páginas, más una por mueble', 'Todas las piezas', 'Alguien debe actualizarlo'] },
+];
+---
+<Base title="Maden: prototipos">
+  <div class="wrap section">
+    <div class="head"><h1>Tres ideas para el sitio de Maden</h1><p class="lead muted">Son bocetos en gris para decidir qué contar y en qué orden. Los colores, las fotos y los textos finales vienen después.</p></div>
+    <ul class="grid-3">
+      {list.map((o) => (
+        <li>
+          <h2>{o.id.toUpperCase()}. {o.name}</h2>
+          <p class="lead">{o.idea}</p>
+          <p class="muted">{o.text}</p>
+          <ul class="facts">{o.facts.map((f) => <li>{f}</li>)}</ul>
+          <a class="btn" href={`/${o.id}`}>Ver opción {o.id.toUpperCase()}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+<style>
+  .grid-3 > li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); border: var(--border); border-radius: var(--radius); }
+  .facts { align-self: stretch; font-size: var(--text-s); margin-top: auto; }
+  .facts li { padding-block: 0.5rem; border-top: var(--border); }
+  .btn { align-self: stretch; }
+</style>

@@ -1,0 +1,33 @@
+---
+// Gray placeholder. When the real photo exists, pass src and it replaces the drawing.
+interface Props { kind?: string; label?: string; ratio?: string; src?: string; alt?: string; class?: string }
+const { kind = 'taller', label, ratio = '4 / 3', src, alt, class: cls } = Astro.props;
+const art: Record<string, string> = {
+  comedor: '<path d="M40 60h120v9H40zM52 69h7v51h-7zM141 69h7v51h-7z"/><path d="M14 36h6v84h-6zM20 82h26v6H20zM40 88h6v32h-6zM180 36h6v84h-6zM154 82h26v6h-26zM154 88h6v32h-6z"/>',
+  centro: '<path d="M30 78h140v10H30zM42 88h8v32h-8zM150 88h8v32h-8zM46 104h108v5H46z"/>',
+  tv: '<path d="M52 20h96v56H52zM92 76h16v10H92zM20 86h160v30H20zM28 116h8v6h-8zM164 116h8v6h-8z"/><path class="cut" d="M73 86v30M127 86v30" stroke-width="2"/>',
+  librera: '<path fill-rule="evenodd" d="M62 10h76v112H62zM68 16v20h64V16zM68 41v22h64V41zM68 68v22h64V68zM68 95v21h64V95z"/><path d="M74 20h5v16h-5zM81 24h5v12h-5zM116 47h10v16h-10zM76 73h5v17h-5zM83 76h5v14h-5z"/>',
+  cama: '<path d="M34 26h132v50H34zM24 82h152v30H24zM28 112h8v10h-8zM164 112h8v10h-8z"/><path class="cut" d="M44 78v-14h50v14M106 78v-14h50v14M24 94h152" stroke-width="3"/>',
+  closet: '<path d="M46 8h108v112H46zM50 120h8v4h-8zM142 120h8v4h-8z"/><path class="cut" d="M46 32h108M82 8v112M118 8v112M77 70v10M113 70v10M123 70v10" stroke-width="2"/>',
+  comoda: '<path d="M42 44h116v70H42zM48 114h8v8h-8zM144 114h8v8h-8z"/><path class="cut" d="M42 67h116M42 90h116M100 44v70M66 56h10M124 56h10M66 79h10M124 79h10M66 102h10M124 102h10" stroke-width="2"/>',
+  taller: '<path d="M20 76h160v10H20zM34 86h10v36H34zM156 86h10v36h-10zM44 104h112v6H44zM60 68h84v8H60z"/><path d="M50 18h6v34h-6zM42 16h24v10H42zM92 18l42 12-2 8-40-12zM84 14h12v16H84zM150 18h4v34h-4zM146 40h12v12h-12z"/>',
+  madera: '<path d="M20 96h160v16H20zM28 76h150v16H28zM22 56h154v16H22zM34 36h140v16H34z"/><path class="cut" d="M50 44h60M60 64h80M44 84h70M80 104h70" stroke-width="2"/>',
+  persona: '<circle cx="100" cy="46" r="26"/><path d="M46 124c0-32 24-46 54-46s54 14 54 46z"/>',
+  fabrica: '<path d="M16 122V66l42-24v24l42-24v24l42-24v24h42v56z"/><path class="cut" d="M34 92h20M74 92h20M114 92h20M154 92h16" stroke-width="10"/>',
+  camion: '<path d="M16 44h104v60H16zM126 64h34l24 24v16h-58z"/><circle cx="48" cy="108" r="13"/><circle cx="152" cy="108" r="13"/><circle class="cutfill" cx="48" cy="108" r="5"/><circle class="cutfill" cx="152" cy="108" r="5"/>',
+};
+---
+<div class:list={['photo', cls]} style={`aspect-ratio:${ratio}`} role={src ? undefined : 'img'} aria-label={src ? undefined : `Foto pendiente: ${label ?? kind}`}>
+  {src ? <img src={src} alt={alt ?? label ?? ''} loading="lazy" /> : <>
+    <svg viewBox="0 0 200 140" aria-hidden="true" set:html={art[kind] ?? art.taller} />
+    {label && <span aria-hidden="true">{label}</span>}
+  </>}
+</div>
+<style>
+  .photo { position: relative; display: grid; place-items: center; width: 100%; min-width: 0; overflow: hidden; background: var(--color-photo); border-radius: var(--radius); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  svg { width: min(58%, 26rem); max-height: 62%; fill: var(--color-photo-ink); }
+  svg :global(.cut) { fill: none; stroke: var(--color-photo); }
+  svg :global(.cutfill) { fill: var(--color-photo); }
+  span { position: absolute; inset: auto 0 0 0; padding: 0.5rem 0.75rem; font-size: var(--text-s); line-height: 1.3; color: var(--color-muted); text-align: left; }
+</style>

@@ -1,0 +1,131 @@
+/* MUEBLES MADEN: DESIGN TOKENS
+   Source: design/Maden_Guia_de_diseno_web.pdf and design/pantallas/.
+   Every value below comes from the guide, from a designer screen (measured on
+   design/pantallas/limpias at 2x, divided by 2), or reuses a guide value where
+   the guide is silent. docs/design-system.md lists the source of each one.
+   No other file in src/ may contain a color, font or px value. */
+
+:root {
+  /* Color (guide: Paleta) */
+  --color-page: #F7F5EF;          /* Marfil: background of every page */
+  --color-surface: #E7E4DC;       /* Light warm gray: blocks and product backgrounds */
+  --color-text: #41301D;          /* Café nogal: titles, text */
+  --color-muted: #7C5B3D;         /* Nogal claro: secondary text, inactive menu */
+  --color-line: #B8B0A3;          /* Gris cálido: borders */
+  --color-header-line: #DBD6CD;   /* Header line; also accordion lines (screen 04) */
+  --color-action: #41301D;        /* Primary button */
+  --color-action-hover: #2A1F12;  /* Primary button hover */
+  --color-on-action: #F7F5EF;     /* Ivory text on café */
+  --color-accent: #9A9B56;        /* Verde oliva apagado: active menu line, icons, bullets, NUEVO */
+  --color-on-accent: #2B2B2B;     /* Gris carbón: text on olive */
+  --color-label-on-dark: #EEE2BA; /* Lino: labels on walnut backgrounds */
+  --color-band: #7C5B3D;          /* Nogal claro band (screen 07) */
+  --color-photo: #E7E4DC;         /* Photo placeholder */
+  --color-deep: var(--color-action-hover);  /* Darkest café in the guide (third store swatch) */
+  --color-on-deep: var(--color-on-action);  /* Ivory text on it */
+  /* Rule: olive and #B8B0A3 are never used for small text on light backgrounds. */
+
+  /* Type (guide: Tipografía) */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;          /* never italic */
+  --font-body: 'Neue Haas Grotesk Display Pro', Inter, Arial, sans-serif;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-heading: 500;          /* Cormorant Medium */
+
+  --text-display: 72px;           /* Main title, screen 01 */
+  --text-title-catalog: 60px;     /* Screen 03 */
+  --text-title-piece: 56px;       /* Screen 04 */
+  --text-title: 52px;             /* Section titles, screens 02 and 08 */
+  --text-sub: 32px;               /* Subtitle (26–32), "También te puede gustar" */
+  --text-card-lg: 28px;           /* Project names, screen 07 */
+  --text-card: 26px;              /* Card names and block titles, screens 02 and 03 */
+  --text-lead: 19px;              /* Support text, screen 01 */
+  --text-body: 18px;              /* Body, Light */
+  --text-ui: 16px;                /* Menu and buttons */
+  --text-secondary: 16px;         /* Secondary text, Light */
+  --text-small: 14px;             /* Breadcrumb and placeholder note, screens 03 and 04 */
+  --text-label: 13px;             /* Label, Medium, uppercase */
+  --text-tag: 12px;               /* Product tag, uppercase */
+
+  --leading-body: 1.6;            /* Body line height */
+  --leading-heading: 1.1;         /* Measured, screen 02 title (57px pitch at 52px) */
+  --tracking-label: 0.15em;       /* Measured, screen 01 label */
+  --tracking-tag: 0.08em;         /* Measured, screen 03 tags */
+
+  /* Space (guide: multiples of 8) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --gap-stack: 22px;              /* Screen 01 text block */
+  --pad-block: 28px;              /* Screen 02 blocks */
+  --pad-band-y: 28px;             /* Screen 07 band */
+  --pad-band-x: 32px;
+  --section-pad: calc(var(--space-6) + var(--space-4)); /* G1: 96, built from the 8-step scale (64 + 32); 192 between sections */
+  --head-gap: var(--space-6);     /* Title block to its content */
+
+  /* Layout (guide: Medidas) */
+  --page-width: 1152px;
+  --page-margin: 64px;
+  --text-width: 640px;
+  --gap-cols: 32px;               /* 2–3 columns */
+  --gap-cols-4: 24px;             /* 4 columns */
+  --gap-menu: 34px;
+  --header-h: 112px;
+  --logo-h: 46px;
+  --logo-h-min: 32px;
+  --line: 1px;
+
+  /* Controls */
+  --radius: 2px;
+  --radius-pill: 999px;
+  --btn-h: 52px;
+  --btn-pad-x: 32px;              /* Measured, screen 01 */
+  --filter-h: 44px;
+  --filter-pad-x: 18px;           /* Measured, screen 03 pills (plus 1px border) */
+  --touch: 44px;
+  --row-h: 60px;                  /* Accordion rows, screen 04 */
+  --menu-line: 2px;               /* Measured, screen 01 */
+  --menu-line-gap: 12px;          /* Measured, screen 01 */
+  --tag-pad-y: 6px;               /* Measured, screen 03 */
+  --tag-pad-x: 10px;
+  --tag-inset: 16px;              /* Measured, screen 03 */
+  --icon: 28px;                   /* Measured, placeholder icon, screen 03 */
+  --focus-w: 2px;
+  --focus: var(--focus-w) solid var(--color-accent);
+
+  /* Photo boxes */
+  --photo-card-h: 300px;          /* Screen 03 */
+  --photo-main-ratio: 620 / 420;  /* Screen 04 */
+  --photo-thumb: 96px;            /* Screen 04 */
+  --photo-about-ratio: 560 / 414; /* Screen 02 */
+  --photo-hero-h: 480px;          /* Screen 01 */
+  --tile-h: 340px;                /* Screen 11 */
+  --store-card-h: 330px;          /* Screen 08 */
+
+  --border: var(--line) solid var(--color-line);
+  --border-dashed: var(--line) dashed var(--color-line);
+  --border-soft: var(--line) solid var(--color-header-line);
+
+  /* Paper shadow (G10, owner's choice): the guide has no shadows; this one is built from nogal claro at low strength
+     and the 8-step scale, so it reads as warm brown and soft. Used only for the letter and its photo prints. */
+  --shadow-paper:
+    0 var(--line) var(--menu-line) color-mix(in srgb, var(--color-muted) 6%, transparent),
+    0 var(--space-1) var(--space-4) color-mix(in srgb, var(--color-muted) 7%, transparent);
+}
+
+/* Below 768px (guide: Responsive) */
+@media (max-width: 767.98px) {
+  :root {
+    --page-margin: 20px;
+    --text-display: 40px;
+    --text-title-catalog: 40px;
+    --text-title-piece: 40px;
+    --text-title: 40px;
+    --section-pad: var(--space-6);  /* G1: 64 on phones */
+    --head-gap: var(--space-5);
+  }
+}

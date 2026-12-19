@@ -1,0 +1,7 @@
+/* Self-hosted fonts from the designer (originals in design/fuentes/), subset to Latin.
+   Licenses: public/fonts/cormorant-garamond/OFL.txt, public/fonts/inter/LICENCIA_copyright.txt */
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/cormorant-garamond/CormorantGaramond-Regular.woff') format('woff'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/cormorant-garamond/CormorantGaramond-Medium.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-weight: 300; font-style: normal; font-display: swap; src: url('/fonts/inter/Inter-Light.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/inter/Inter-Regular.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/inter/Inter-Medium.woff') format('woff'); }

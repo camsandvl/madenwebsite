@@ -1,0 +1,107 @@
+---
+// Hero: a room with dots on the furniture.
+// With a real 16:9 photo: set `photo`, then move each dot (x and y are % of the picture).
+// Keep the furniture in the right half and lower two thirds, because the text covers the left.
+import { materials, piece } from '../data/pieces';
+import { stores, wa } from '../data/site';
+const photo = '';
+const spots = [
+  { slug: 'librera-lisboa', x: 51.9, y: 55 },
+  { slug: 'modular-lisboa', x: 70.3, y: 66 },
+  { slug: 'comedor-holanda', x: 79, y: 79 },
+].map((s) => ({ ...s, p: piece(s.slug) }));
+---
+<section class="hero">
+  <div class="view">
+    <div class="scene">
+      {photo ? <img src={photo} alt="Sala y comedor con muebles Maden" /> : (
+        <svg viewBox="0 0 1600 900" role="img" aria-label="Boceto de una sala y comedor con muebles Maden">
+          <rect class="wall" width="1600" height="900" /><rect class="floor" y="650" width="1600" height="250" /><path class="light" d="M0 642h1600v8H0z" />
+          <path class="light" d="M1370 290h170v220h-170z" /><path class="line" d="M1455 290v220M1370 400h170" stroke-width="6" />
+          <path class="light" d="M400 290h150v190H400z" /><path class="back" d="M420 440l45-70 30 40 20-25 25 55z" />
+          <path class="back" d="M226 420h8v260h-8zM185 420l20-75h50l20 75zM195 680h70v10h-70z" />
+          <path class="back" d="M620 600h80l-12 90h-56z" /><path class="back" d="M660 606c-70-20-100-70-92-120 50 10 88 60 92 120zM660 606c-40-60-40-130 0-180 40 50 40 120 0 180zM660 606c4-60 42-110 92-120 8 50-22 100-92 120z" />
+          <g class="back"><path fill-rule="evenodd" d="M760 330h140v350H760zM770 340v72h120v-72zM770 422v72h120v-72zM770 504v72h120v-72zM770 586v82h120v-82z" /><path d="M780 362h12v50h-12zM796 354h12v58h-12zM812 368h10v44h-10zM850 384h28v28h-28zM840 446h14v48h-14zM858 452h14v42h-14zM780 464h36v30h-36zM782 530h14v46h-14zM800 524h14v52h-14zM846 548h30v28h-30zM780 616h100v52H780z" /></g>
+          <g class="back"><path d="M950 560h350v100H950zM965 660h16v20h-16zM1269 660h16v20h-16z" /><path class="dark" d="M1010 380h230v150h-230zM1110 530h30v30h-30z" /><path class="line" d="M1066 560v100M1184 560v100" stroke-width="4" /></g>
+          <ellipse class="light" cx="1265" cy="858" rx="330" ry="30" />
+          <g class="front"><path d="M1040 692h450v20h-450zM1076 712h22v146h-22zM1432 712h22v146h-22z" /><path d="M964 610h18v248h-18zM982 762h92v18h-92zM1056 780h18v78h-18zM1548 610h18v248h-18zM1456 762h92v18h-92zM1456 780h18v78h-18z" /><path d="M1238 668h54l-8 24h-38z" /></g>
+        </svg>
+      )}
+      <ul>
+        {spots.map(({ p, x, y }) => (
+          <li style={`--x:${x}%;--y:${y}%`}>
+            <button class="dot" type="button" aria-expanded="false" aria-controls={`spot-${p.slug}`} aria-label={`Ver ${p.name}`}></button>
+            <div class="info" id={`spot-${p.slug}`} hidden>
+              <strong>{p.name}</strong>
+              <span class="muted small">{materials[p.material]}</span>
+              <div class="where small"><span>Dónde comprarlo:</span>
+                {p.stores.length ? p.stores.map((id) => <a class="link" href={stores[id].url} target="_blank" rel="noopener">{stores[id].name}</a>)
+                  : <a class="link" href={wa(`Hola, me interesa: ${p.name}.`)} target="_blank" rel="noopener">Pregunta por WhatsApp</a>}
+              </div>
+              <button class="close" type="button" aria-label="Cerrar">×</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap text">
+    <div class="panel stack">
+      <h1>Muebles para la vida en casa</h1>
+      <p class="lead">Comedores, salas y dormitorios hechos en Guatemala.</p>
+      <a class="btn" href="#tiendas">Dónde comprar</a>
+      <p class="small muted hint">Toca los puntos para conocer cada mueble.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { position: relative; overflow: hidden; }
+  .view { position: relative; overflow: hidden; background: var(--color-photo); aspect-ratio: 1.08; }
+  .scene { position: absolute; right: 0; bottom: 0; width: 165%; aspect-ratio: 16 / 9; }
+  .scene img, svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .wall { fill: var(--color-photo); }
+  .floor { fill: color-mix(in srgb, var(--color-photo), var(--color-text) 9%); }
+  .light { fill: color-mix(in srgb, var(--color-photo), var(--color-page) 55%); }
+  .back { fill: var(--color-photo-ink); }
+  .dark { fill: color-mix(in srgb, var(--color-photo-ink), var(--color-text) 25%); }
+  .front { fill: color-mix(in srgb, var(--color-photo-ink), var(--color-text) 50%); }
+  .line { fill: none; stroke: var(--color-photo); }
+  .dot { position: absolute; left: var(--x); top: var(--y); width: 2.75rem; height: 2.75rem; margin: -1.375rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .dot::before { content: ""; position: absolute; inset: 0.75rem; border-radius: 50%; background: var(--color-page); border: 0.25rem solid var(--color-action); box-sizing: border-box; transition: inset 0.15s; }
+  .dot::after { content: ""; position: absolute; inset: 0.5rem; border-radius: 50%; border: 2px solid var(--color-page); animation: pulse 2.4s ease-out infinite; }
+  .dot:hover::before, .dot[aria-expanded="true"]::before { inset: 0.5rem; }
+  .dot[aria-expanded="true"]::after { display: none; }
+  @keyframes pulse { from { transform: scale(0.8); opacity: 1; } 70%, to { transform: scale(1.7); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .dot::after { animation: none; } }
+  .info { position: absolute; z-index: 2; display: grid; gap: 0.25rem; padding: var(--space-2); background: var(--color-page); border-radius: var(--radius); top: auto; bottom: calc(100% - var(--y) + 1.75rem); left: var(--x); width: 17rem; transform: translateX(-50%); }
+  .info strong { padding-right: 2rem; font-family: var(--font-heading); }
+  .where { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.5rem; }
+  .where span { width: 100%; }
+  .where a { padding-block: 0.25rem; }
+  .close { position: absolute; top: 0; right: 0; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .panel { padding-block: var(--space-2) 0; }
+  .hint { order: -1; }
+  @media (max-width: 39.99rem) { .info { left: auto; right: var(--space-2); top: var(--space-2); bottom: auto; width: calc(100vw - 2 * var(--space-2)); transform: none; } }
+  @media (min-width: 40rem) { .view { aspect-ratio: 16 / 9; } .scene { width: 100%; } }
+  @media (min-width: 75rem) {
+    .hero { --h: min(84vh, 50rem); display: grid; min-height: var(--h); }
+    .hero > * { grid-area: 1 / 1; }
+    .view { aspect-ratio: auto; }
+    .scene { width: max(100%, calc(var(--h) * 16 / 9)); }
+    .text { position: relative; align-self: end; padding-bottom: var(--space-4); pointer-events: none; }
+    .hint { order: 0; }
+    .panel { max-width: 27rem; padding: var(--space-3); background: var(--color-page); border-radius: var(--radius); pointer-events: auto; }
+  }
+</style>
+<script>
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.dot')];
+  const card = (d: HTMLButtonElement) => document.getElementById(d.getAttribute('aria-controls')!)!;
+  const show = (open?: HTMLButtonElement) => dots.forEach((d) => { d.setAttribute('aria-expanded', String(d === open)); card(d).hidden = d !== open; });
+  const opened = () => dots.find((d) => d.getAttribute('aria-expanded') === 'true');
+  dots.forEach((d) => {
+    d.addEventListener('click', () => show(opened() === d ? undefined : d));
+    card(d).querySelector('.close')!.addEventListener('click', () => { show(); d.focus(); });
+  });
+  document.addEventListener('keydown', (e) => { const d = opened(); if (e.key === 'Escape' && d) { show(); d.focus(); } });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.dot, .info')) show(); });
+</script>

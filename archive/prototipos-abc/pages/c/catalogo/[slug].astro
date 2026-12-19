@@ -1,0 +1,55 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Photo from '../../../components/Photo.astro';
+import PieceCard from '../../../components/PieceCard.astro';
+import { collections, materials, pieces, rooms, type Piece } from '../../../data/pieces';
+import { stores, wa } from '../../../data/site';
+export const getStaticPaths = () => pieces.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props as { p: Piece };
+const score = (x: Piece) => (x.room === p.room ? 2 : 0) + (x.collection === p.collection ? 1 : 0);
+const similar = pieces.filter((x) => x.slug !== p.slug).sort((a, b) => score(b) - score(a)).slice(0, 3);
+---
+<Base title={`${p.name} | Maden`} option="c">
+  <section class="wrap top">
+    <p class="small crumb"><a href="/c/catalogo">Catálogo</a> / <a href={`/c/catalogo?espacio=${p.room}`}>{rooms[p.room]}</a></p>
+    <div class="cols">
+      <div class="photos"><Photo kind={p.kind} ratio="4 / 3" label="Foto principal" /><Photo kind={p.kind} ratio="1 / 1" label="Detalle" /><Photo kind={p.kind} ratio="1 / 1" label="En casa" /></div>
+      <div class="stack-l">
+        <h1>{p.name}</h1>
+        <p class="lead muted">{p.text}</p>
+        <dl>
+          <div><dt>Medidas</dt><dd class="dato">{p.size}</dd></div>
+          <div><dt>Material</dt><dd class="dato">{materials[p.material]}</dd></div>
+          <div><dt>Acabados</dt><dd class="dato">{p.finishes}</dd></div>
+          <div><dt>Colección</dt><dd><a href={`/c/catalogo?coleccion=${p.collection}`}>{collections[p.collection].name}</a></dd></div>
+        </dl>
+        <div class="stack buy">
+          <h2>Dónde comprarlo</h2>
+          {p.stores.length ? <>
+            <p class="muted">Búscalo por su nombre, «{p.name}», en la sección de muebles.</p>
+            {p.stores.map((id) => <a class="btn" href={stores[id].url} target="_blank" rel="noopener">Ver muebles en {stores[id].name}</a>)}
+          </> : <>
+            <p class="muted">Cada una es distinta. Escríbenos y te contamos cuáles hay.</p>
+            <a class="btn" href={wa(`Hola, me interesa: ${p.name}.`)} target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+          </>}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section surface"><div class="wrap"><div class="head"><h2>También te puede gustar</h2></div><div class="grid-3">{similar.map((x) => <PieceCard item={x} ratio="4 / 3" />)}</div></div></section>
+</Base>
+<style>
+  .top { padding-block: var(--space-3) var(--space-section); }
+  .crumb { margin-bottom: var(--space-3); }
+  .cols { display: grid; gap: var(--space-4); }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); align-content: start; }
+  .photos > :global(:first-child) { grid-column: 1 / -1; }
+  h1 { font-size: var(--text-xl); }
+  .buy h2 { font-size: var(--text-l); }
+  .buy, dl { width: 100%; }
+  .buy .btn { justify-self: stretch; }
+  dl { border-top: var(--border); }
+  dl div { display: grid; grid-template-columns: 7rem 1fr; padding-block: 0.75rem; border-bottom: var(--border); }
+  dt { color: var(--color-muted); }
+  @media (min-width: 56rem) { .cols { grid-template-columns: 3fr 2fr; gap: var(--space-5); } }
+</style>

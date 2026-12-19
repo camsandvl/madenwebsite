@@ -1,0 +1,28 @@
+---
+// Stores, "Muestrario": tall cards that overlap like wood sample swatches, one palette tone each. Names only, no links.
+// The li is the hover area and never moves; only its face lifts, so the card can't slip out from under the cursor and flicker.
+import { stores, type StoreId } from '../data/site';
+const ids = Object.keys(stores) as StoreId[];
+---
+<ul class="swatches">{ids.map((id) => <li><span class="face">{stores[id].name}</span></li>)}</ul>
+<style>
+  .swatches { display: grid; gap: var(--space-2); max-width: none; }
+  li { display: grid; }
+  .face {
+    display: grid; align-content: end; min-height: calc(2 * var(--space-6)); padding: var(--space-3);
+    border-radius: var(--radius); background: var(--color-surface);
+    font: var(--weight-heading) var(--text-sub) / var(--leading-heading) var(--font-heading); /* subtitle size, so the names read at a glance */
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform; /* keeps the text rendering steady while the face moves */
+  }
+  li:nth-child(2) .face { background: var(--color-band); color: var(--color-on-action); }
+  li:nth-child(3) .face { background: var(--color-deep); color: var(--color-on-deep); }
+  @media (min-width: 768px) {
+    .swatches { display: flex; gap: 0; }
+    li { width: calc(3 * var(--space-6)); height: calc(3 * var(--space-6) + var(--space-4)); }
+    li + li { margin-left: calc(-1 * var(--space-4)); }
+    li:not(:last-child) .face { padding-right: calc(var(--space-3) + var(--space-4)); } /* keep the name clear of the next swatch */
+    li:hover .face { transform: translateY(calc(-1 * var(--space-2))); }
+  }
+  @media (prefers-reduced-motion: reduce) { .face { transition: none; } li:hover .face { transform: none; } }
+</style>

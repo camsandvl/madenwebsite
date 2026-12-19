@@ -1,0 +1,43 @@
+/* MADEN DESIGN SYSTEM: VALUES
+   The whole site reads from here. To apply the real brand, change these values;
+   no page or component contains its own colors, fonts or sizes of text. */
+:root {
+  /* Color */
+  --color-page: #ffffff;
+  --color-surface: #f3f3f3;      /* soft background for alternating sections */
+  --color-deep: #262626;         /* dark sections */
+  --color-text: #1c1c1c;
+  --color-muted: #5a5a5a;        /* secondary text */
+  --color-line: #cfcfcf;
+  --color-action: #1c1c1c;       /* buttons and links */
+  --color-action-hover: #454545;
+  --color-on-dark: #ffffff;      /* text over action and deep */
+  --color-on-dark-muted: #c9c9c9;
+  --color-photo: #dcdcdc;        /* photo placeholder */
+  --color-photo-ink: #a9a9a9;    /* drawing inside the placeholder */
+
+  /* Type */
+  --font-heading: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --weight-heading: 600;
+  --text-s: 0.875rem;
+  --text-m: 1.0625rem;
+  --text-l: 1.3125rem;
+  --text-xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
+  --text-xxl: clamp(2.375rem, 1.6rem + 2.6vw, 3.75rem);
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-section: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --page-margin: clamp(1.25rem, 5vw, 4rem);
+  --page-width: 78rem;
+  --text-width: 36rem;
+
+  /* Shape */
+  --radius: 0;
+  --border: 1px solid var(--color-line);
+}

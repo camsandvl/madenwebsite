@@ -1,0 +1,71 @@
+---
+// Letter from the owner, "Hoja de papel": the letter is set on an ivory sheet (a second sheet tilted behind it) and the photos are prints with an ivory border. Sheets lift off the page with a soft brown shadow (G10).
+import Photo from './Photo.astro';
+---
+<section class="section wrap letter" id="carta" data-letter>
+  <article class="sheet">
+    <p class="label muted">Nosotros</p>
+    <h2>Una carta de quien empezó Muebles Maden</h2>
+    <p class="first">Somos una empresa familiar guatemalteca fundada en 1985 y constituida como sociedad anónima en 2001. Más de 40 años fabricando muebles de alta calidad.</p>
+    <p><span class="dato">Cuando abrí el taller éramos tres personas y una sierra prestada.</span> No tenía un gran plan. Quería hacer muebles que yo pusiera en mi propia casa.</p>
+    <p><span class="dato">El primer comedor lo vendí a una vecina. Años después me contó que sus hijos hicieron todas sus tareas en esa mesa.</span> Ahí entendí que no vendemos madera. Hacemos el lugar donde una familia se sienta.</p>
+    <p>Hoy nuestros muebles llegan a todo el país y ya no conozco a cada cliente. Por eso les pido lo mismo a todos en el taller: que cada pieza salga como si fuera para alguien que conocemos.</p>
+    <p>Esa es mi promesa. Gracias por abrirnos la puerta de su casa.</p>
+    <div class="sig"><p class="sign dato">Firma</p><p class="secondary"><strong class="dato">Nombre del dueño</strong><br /><span class="muted">Maden, S. A.</span></p></div>
+  </article>
+  <div class="prints">
+    <Photo ratio="var(--photo-about-ratio)" label="Espacio para retrato de los fundadores en el taller" size="1120 × 828 px" />
+    <Photo ratio="var(--photo-about-ratio)" label="Espacio para foto del taller" note="El equipo trabajando en la fábrica." size="1120 × 828 px" />
+  </div>
+</section>
+<style>
+  .letter { display: grid; gap: var(--space-6); isolation: isolate; }
+
+  /* The sheet */
+  .sheet { position: relative; display: grid; gap: var(--space-3); justify-items: start; align-content: start; padding: var(--space-5) var(--space-4); background: var(--color-page); box-shadow: var(--shadow-paper); }
+  .sheet::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-page); box-shadow: var(--shadow-paper); transform: rotate(-1.5deg); }
+  /* Drop cap, three lines of body text tall */
+  .first::first-letter { float: left; margin: var(--space-1) var(--space-1) 0 0; font: var(--weight-heading) calc(3 * var(--text-body) * var(--leading-body)) / 0.78 var(--font-heading); color: var(--color-muted); }
+  .sig { display: grid; gap: var(--space-1); width: 100%; padding-top: var(--space-3); border-top: var(--border-soft); }
+  .sign { font: var(--weight-heading) var(--text-sub) / var(--leading-heading) var(--font-heading); }
+
+  /* The photo prints */
+  .prints { display: grid; }
+  .prints > :global(*) { border: var(--space-1) solid var(--color-page); box-shadow: var(--shadow-paper); }
+  .prints > :global(:first-child) { transform: rotate(1.5deg); }
+  .prints > :global(:last-child) { width: 80%; justify-self: end; margin-top: calc(-1 * var(--space-6)); transform: rotate(-2deg); }
+
+  @media (min-width: 768px) {
+    .letter { grid-template-columns: 1fr 1fr; gap: var(--gap-cols); align-items: start; }
+    .sheet { padding: var(--space-6) var(--space-5); }
+    .prints { padding-top: var(--space-5); }
+  }
+
+  /* Intro, once, when the section scrolls into view (the script adds .armed, then .shown; without it nothing moves):
+     the sheet slides up and settles, the sheet behind fans out to its tilt, the lines fade in from top to bottom,
+     and the two prints drop into place. The transitions live on .shown, so getting ready happens at once. */
+  .letter:global(.armed) .sheet { opacity: 0; transform: translateY(var(--space-5)) rotate(0.6deg); }
+  .letter:global(.armed) .sheet::before { transform: none; }
+  .letter:global(.armed) .sheet > * { opacity: 0; transform: translateY(var(--space-2)); }
+  .letter:global(.armed) .prints > :global(*) { opacity: 0; transform: translateY(var(--space-5)) rotate(0deg); }
+
+  .letter:global(.shown) .sheet { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .letter:global(.shown) .sheet::before { transform: rotate(-1.5deg); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s; }
+  .letter:global(.shown) .sheet > * { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: calc(0.4s + var(--i, 0) * 0.09s); }
+  .letter:global(.shown) .prints > :global(:first-child) { opacity: 1; transform: rotate(1.5deg); transition: opacity 0.6s ease 0.8s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s; }
+  .letter:global(.shown) .prints > :global(:last-child) { opacity: 1; transform: rotate(-2deg); transition: opacity 0.6s ease 1.05s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.05s; }
+</style>
+<script>
+  // Play the letter's intro once, when it scrolls into view
+  const letter = document.querySelector<HTMLElement>('[data-letter]');
+  if (letter && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    letter.querySelectorAll<HTMLElement>('.sheet > *').forEach((el, i) => el.style.setProperty('--i', String(i)));
+    letter.classList.add('armed');
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      requestAnimationFrame(() => letter.classList.add('shown'));
+      io.disconnect();
+    }, { threshold: 0.15 });
+    io.observe(letter);
+  }
+</script>

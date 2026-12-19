@@ -1,0 +1,92 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { navs, options, stores, wa } from '../data/site';
+interface Props { title: string; option?: 'a' | 'b' | 'c'; description?: string }
+const { title, option, description = 'Maden, muebles hechos en Guatemala.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const nav = option ? navs[option] : [];
+const current = (href: string) => path === href || (href.split('/').length > 2 && path.startsWith(href + '/'));
+---
+<!doctype html>
+<html lang="es-GT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    {option && <>
+      <aside class="proto" aria-label="Prototipo">
+        <nav aria-label="Opciones">
+          <a href="/">Prototipos</a>
+          {options.map((o) => <a href={`/${o.id}`} aria-current={o.id === option ? 'true' : undefined}>{o.id.toUpperCase()}<span>{`. ${o.name}`}</span></a>)}
+        </nav>
+        <p>Textos de ejemplo. <span class="dato">Punteado</span>: dato por confirmar.</p>
+      </aside>
+      <header>
+        <div class="wrap bar">
+          <a class="brand" href={`/${option}`}>MADEN</a>
+          <nav class="wide" aria-label="Principal">
+            {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+          <details class="menu">
+            <summary>Menú</summary>
+            <nav aria-label="Principal, móvil">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+          </details>
+        </div>
+      </header>
+    </>}
+    <main><slot /></main>
+    {option && <>
+      <footer>
+        <div class="wrap foot">
+          <div class="stack"><span class="brand">MADEN</span><p class="muted">Muebles hechos en Guatemala.</p></div>
+          <nav aria-label="Pie de página"><h3>Sitio</h3>{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+          <nav aria-label="Tiendas"><h3>Dónde comprar</h3>{Object.values(stores).map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}</nav>
+          <div class="col"><h3>Contacto</h3>
+            <a href={wa()} target="_blank" rel="noopener">WhatsApp</a>
+            <span class="dato">info@maden.example</span>
+            <span class="dato">Ciudad de Guatemala</span>
+            {option === 'c' && <a href={wa('Hola, escribo por un tema comercial.')} target="_blank" rel="noopener">Contacto comercial</a>}
+          </div>
+        </div>
+      </footer>
+      <a class="float btn alt" href={wa()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">WhatsApp</a>
+    </>}
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('details.menu');
+      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+    </script>
+  </body>
+</html>
+<style>
+  .proto { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); padding: 0.375rem var(--page-margin); background: var(--color-photo); font-size: var(--text-s); }
+  .proto nav { display: flex; gap: var(--space-2); }
+  .proto a { text-decoration: none; padding-block: 0.25rem; }
+  .proto a:hover { text-decoration: underline; }
+  .proto a[aria-current] { font-weight: 700; text-decoration: underline; }
+  .proto p { padding-block: 0.25rem; }
+  @media (max-width: 47.99rem) { .proto nav a span { display: none; } }
+  header { position: sticky; top: 0; z-index: 10; background: var(--color-page); border-bottom: var(--border); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
+  .brand { font: 700 1.5rem/1 var(--font-heading); letter-spacing: 0.08em; text-decoration: none; }
+  .wide { display: none; gap: var(--space-4); }
+  .wide a { text-decoration: none; padding-block: 0.5rem; border-bottom: 2px solid transparent; }
+  .wide a:hover, .wide a[aria-current] { border-color: currentColor; }
+  .menu summary { padding: 0.75rem 0; font-weight: 600; cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; inset: 100% 0 auto 0; display: grid; padding: var(--space-1) var(--page-margin) var(--space-3); background: var(--color-page); border-bottom: var(--border); }
+  .menu nav a { padding-block: 0.875rem; border-bottom: var(--border); text-decoration: none; font-size: var(--text-l); }
+  @media (min-width: 48rem) { .wide { display: flex; } .menu { display: none; } }
+  footer { padding-block: var(--space-5) 7rem; border-top: var(--border); }
+  .foot { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  .foot nav, .col { display: grid; gap: 0.375rem; align-content: start; justify-items: start; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+  .foot h3 { font-size: var(--text-m); margin-bottom: 0.25rem; }
+  .float { background: var(--color-page); position: fixed; right: var(--space-2); bottom: var(--space-2); z-index: 9; }
+</style>

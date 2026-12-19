@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PieceCard from '../components/PieceCard.astro';
+import Stores from '../components/Stores.astro';
+import { pieces } from '../data/pieces';
+const colors = [['page', 'Fondo'], ['surface', 'Fondo suave'], ['deep', 'Fondo oscuro'], ['text', 'Texto'], ['muted', 'Texto secundario'], ['line', 'Líneas'], ['action', 'Botones'], ['photo', 'Foto pendiente']];
+---
+<Base title="Maden: sistema de diseño">
+  <div class="wrap section sys">
+    <div class="stack"><h1>Sistema de diseño</h1><p class="lead muted">Las tres opciones usan estas piezas. Sus valores se cambian en <code>src/styles/tokens.css</code>.</p></div>
+    <section><h2>Color</h2><ul class="grid-4">{colors.map(([k, n]) => <li><div class="sw" style={`background:var(--color-${k})`}></div><strong>{n}</strong><br /><code class="small">--color-{k}</code></li>)}</ul></section>
+    <section><h2>Texto</h2>{['xxl', 'xl', 'l', 'm', 's'].map((s) => <p class="line" style={`font-size:var(--text-${s});line-height:1.3`}>Muebles Maden <code class="small">--text-{s}</code></p>)}</section>
+    <section><h2>Espacio</h2>{[1, 2, 3, 4, 5].map((n) => <div class="sp"><code class="small">--space-{n}</code><i style={`width:var(--space-${n})`}></i></div>)}</section>
+    <section><h2>Botones</h2><div class="actions"><a class="btn" href="/sistema">Principal</a><a class="btn alt" href="/sistema">Secundario</a><a class="link" href="/sistema">Enlace</a><span class="dato">Dato por confirmar</span></div></section>
+    <section><h2>Foto y mueble</h2><div class="grid-3"><Photo kind="taller" label="Foto pendiente" /><PieceCard item={pieces[0]} ratio="4 / 3" /><PieceCard item={pieces[8]} mode="store" ratio="4 / 3" /></div></section>
+    <section><h2>Tiendas</h2><Stores /></section>
+  </div>
+</Base>
+<style>
+  .sys { display: grid; gap: var(--space-5); }
+  .sys > section { display: grid; gap: var(--space-3); }
+  .sw { height: 5rem; border: var(--border); border-radius: var(--radius); margin-bottom: var(--space-1); }
+  .line { max-width: none; }
+  .sp { display: flex; align-items: center; gap: var(--space-2); }
+  .sp i { height: 1.5rem; background: var(--color-action); }
+</style>

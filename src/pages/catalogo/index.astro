@@ -1,0 +1,51 @@
+---
+// Catalog, styled from screen 03: label, 60px title, three columns with 32px gaps. Filters are dropdowns (owner's preference over the guide's pills).
+import Base from '../../layouts/Base.astro';
+import PieceCard from '../../components/PieceCard.astro';
+import Contact from '../../components/Contact.astro';
+import { collections, materials, pieces, rooms } from '../../data/pieces';
+const filters = [
+  { key: 'espacio', label: 'Espacio', all: 'Todos', opts: Object.entries(rooms) },
+  { key: 'coleccion', label: 'Colección', all: 'Todas', opts: Object.entries(collections).map(([k, c]) => [k, c.name]) },
+  { key: 'material', label: 'Material', all: 'Todos', opts: Object.entries(materials) },
+];
+---
+<Base title="Catálogo | Muebles Maden">
+  <section class="section wrap">
+    <div class="head"><p class="label">Colección</p><h1>Catálogo</h1><p class="lead">Todo lo que hacemos. Elige un mueble para ver sus medidas y dónde encontrarlo.</p></div>
+    <form id="filters">
+      {filters.map((f) => <label><span>{f.label}</span><select name={f.key} autocomplete="off"><option value="">{f.all}</option>{f.opts.map(([k, n]) => <option value={k}>{n}</option>)}</select></label>)}
+      <p id="count" class="secondary muted" role="status">{pieces.length} muebles</p>
+    </form>
+    <div class="grid-3">{pieces.map((p) => <div data-piece data-espacio={p.room} data-coleccion={p.collection ?? ''} data-material={p.material ?? ''}><PieceCard item={p} /></div>)}</div>
+    <div id="empty" class="stack" hidden><p class="lead">No hay muebles con esa combinación.</p><button class="btn alt" type="reset" form="filters">Quitar filtros</button></div>
+  </section>
+  <Contact />
+</Base>
+<style>
+  h1 { font-size: var(--text-title-catalog); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); align-items: end; margin-bottom: var(--space-5); padding-block: var(--space-3); border-block: var(--border-soft); }
+  label { display: grid; gap: var(--space-1); min-width: 0; font-size: var(--text-small); font-weight: var(--weight-medium); }
+  select { width: 100%; min-height: var(--touch); padding-inline: var(--space-2); border: var(--border); border-radius: var(--radius); background: var(--color-page); color: inherit; font-family: var(--font-body); font-size: var(--text-ui); font-weight: var(--weight-regular); }
+  #count { padding-bottom: var(--space-1); }
+  @media (min-width: 768px) { form { grid-template-columns: repeat(3, minmax(0, 1fr)) 1fr; } #count { text-align: right; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-piece]')];
+  const selects = [...form.querySelectorAll('select')];
+  const params = new URLSearchParams(location.search);
+  selects.forEach((s) => { const v = params.get(s.name); if (v && [...s.options].some((o) => o.value === v)) s.value = v; });
+  function apply() {
+    let n = 0;
+    items.forEach((el) => { const ok = selects.every((s) => !s.value || el.dataset[s.name] === s.value); el.hidden = !ok; if (ok) n++; });
+    document.querySelector('#count')!.textContent = n === 1 ? '1 mueble' : `${n} muebles`;
+    document.querySelector<HTMLElement>('#empty')!.hidden = n > 0;
+    const q = new URLSearchParams(selects.filter((s) => s.value).map((s) => [s.name, s.value])).toString();
+    history.replaceState(null, '', q ? `?${q}` : location.pathname);
+  }
+  form.addEventListener('change', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', () => setTimeout(apply));
+  apply();
+</script>

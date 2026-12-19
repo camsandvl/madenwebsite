@@ -1,0 +1,29 @@
+---
+// Photo placeholder (guide: Espacio para fotografía): #E7E4DC, dashed warm-gray border,
+// image icon, what goes here and the suggested size. Pass src when the real photo exists.
+interface Props {
+  label?: string;      // what the photo shows, e.g. "Espacio para imagen del producto"
+  note?: string;       // e.g. "Fotografía del mueble sobre fondo neutro."
+  size?: string;       // suggested size, e.g. "1240 × 840 px"
+  ratio?: string;      // aspect ratio, when no fixed height is set by the parent
+  compact?: boolean;   // icon only (thumbnails)
+  src?: string; alt?: string; class?: string;
+}
+const { label = 'Espacio para fotografía', note, size, ratio, compact = false, src, alt, class: cls } = Astro.props;
+const full = [note, size && `Tamaño sugerido: ${size}.`].filter(Boolean).join(' ');
+---
+<div class:list={['photo', cls, { real: !!src }]} style={ratio ? `aspect-ratio:${ratio}` : undefined} role={src ? undefined : 'img'} aria-label={src ? undefined : `Foto pendiente: ${label}`}>
+  {src ? <img src={src} alt={alt ?? label} loading="lazy" /> : <>
+    <svg viewBox="0 0 28 24" aria-hidden="true"><rect x="1" y="1" width="26" height="22" rx="1.5" /><circle cx="9" cy="8" r="2.5" /><path d="M1.5 19.5l7-6.5 5 4.5 4-3.5 9 7.5" /></svg>
+    {!compact && <span class="t" aria-hidden="true">{label}</span>}
+    {!compact && full && <span class="n" aria-hidden="true">{full}</span>}
+  </>}
+</div>
+<style>
+  .photo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); width: 100%; min-width: 0; padding: var(--space-3); overflow: hidden; background: var(--color-photo); border: var(--border-dashed); color: var(--color-muted); text-align: center; }
+  .photo.real { padding: 0; border: 0; }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  svg { width: var(--icon); height: auto; margin-bottom: var(--space-1); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+  .t { font-size: var(--text-ui); font-weight: var(--weight-medium); line-height: 1.3; }
+  .n { max-width: var(--text-width); font-size: var(--text-small); line-height: 1.4; }
+</style>

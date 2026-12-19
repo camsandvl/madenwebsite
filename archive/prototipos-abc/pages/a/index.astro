@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import RoomHero from '../../components/RoomHero.astro';
+import Photo from '../../components/Photo.astro';
+import PieceCard from '../../components/PieceCard.astro';
+import Stores from '../../components/Stores.astro';
+import Backing from '../../components/Backing.astro';
+import Contact from '../../components/Contact.astro';
+import { piece } from '../../data/pieces';
+const favorites = ['comedor-holanda', 'modular-lisboa', 'cama-colonial', 'comedor-granada', 'librera-lisboa', 'closet-colonial'];
+const faq: { q: string; a: string; confirm?: boolean }[] = [
+  { q: '¿Puedo comprar en esta página?', a: 'No. Aquí conoces nuestros muebles. La compra se hace en Elektra, Agencias Way o Americana 2000, en línea o en sus sucursales.' },
+  { q: '¿Cómo encuentro los muebles Maden en una tienda?', a: 'Busca el mueble por su nombre o pregunta por la marca Maden. En las tiendas nuestras piezas están junto a las de otras marcas.' },
+  { q: '¿Quién entrega el mueble?', a: 'La tienda donde lo compras. Ahí te indican el costo y la fecha de entrega.', confirm: true },
+  { q: '¿Tienen garantía?', a: 'Sí, un año por defectos de fábrica. Guarda tu factura y escríbenos por WhatsApp si tienes un problema.', confirm: true },
+  { q: '¿Puedo pagar en cuotas?', a: 'Depende de cada tienda. Pregunta por sus opciones de crédito al hacer tu compra.' },
+];
+---
+<Base title="Maden: muebles para tu casa" option="a">
+  <RoomHero />
+
+  <section class="section" id="muebles">
+    <div class="wrap">
+      <div class="head"><h2>Los favoritos de la casa</h2><p class="muted">Una selección de lo que fabricamos para comedor, sala y dormitorio. En las tiendas hay más.</p></div>
+      <div class="favorites">{favorites.map((slug) => <PieceCard item={piece(slug)} mode="store" ratio="4 / 3" />)}</div>
+    </div>
+  </section>
+
+  <section class="section surface" id="donde-comprar">
+    <div class="wrap">
+      <div class="head"><h2>Dónde comprar</h2><p class="lead muted">Nuestros muebles están en tres cadenas con sucursales en todo el país.</p></div>
+      <Stores />
+    </div>
+  </section>
+
+  <Backing />
+
+  <section class="section surface" id="maden">
+    <div class="wrap split">
+      <Photo kind="taller" ratio="3 / 2" label="Foto: el taller" />
+      <div class="stack">
+        <h2>Quién los hace</h2>
+        <p class="lead">Somos una fábrica guatemalteca con <span class="dato">50 personas</span> y <span class="dato">más de 25 años</span> de oficio.</p>
+        <p class="muted">Cortamos, armamos y damos acabado a cada mueble en nuestro propio taller. Si lleva el nombre Maden, pasó por nuestras manos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preguntas">
+    <div class="wrap faqs">
+      <h2>Preguntas frecuentes</h2>
+      <div>{faq.map((f, i) => <details class="faq" open={i === 0}><summary>{f.q}</summary><p><span class:list={{ dato: f.confirm }}>{f.a}</span></p></details>)}</div>
+    </div>
+  </section>
+  <Contact title="¿No encuentras lo que buscas?" text="Mándanos una foto o cuéntanos qué tienes en mente." />
+</Base>
+<style>
+  .favorites { display: grid; gap: var(--space-3) var(--space-2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 48rem) { .favorites { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); } }
+  .faqs { display: grid; gap: var(--space-4); }
+  @media (min-width: 56rem) { .faqs { grid-template-columns: 1fr 2fr; } }
+</style>

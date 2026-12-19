@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PieceCard from '../../components/PieceCard.astro';
+import Contact from '../../components/Contact.astro';
+import { pieces, rooms } from '../../data/pieces';
+const text = {
+  comedor: 'La mesa es donde una casa se vuelve familia. Las hacemos firmes y fáciles de limpiar.',
+  sala: 'Piezas que ordenan sin estorbar, hechas para usarse todos los días.',
+  dormitorio: 'Espacio para guardar, gavetas que abren bien y camas que no rechinan.',
+};
+---
+<Base title="Muebles | Maden" option="b">
+  <section class="wrap intro"><div class="head"><h1>Nuestros muebles</h1><p class="lead muted">Una muestra de lo que sale del taller. Para ver precios y disponibilidad, visita una de las <a href="/b/donde-comprar">tiendas</a>.</p></div></section>
+  {(Object.keys(rooms) as (keyof typeof rooms)[]).map((r) => (
+    <section class="wrap line grid-3" id={r}>
+      <div class="stack"><h2>{rooms[r]}</h2><p class="muted">{text[r]}</p></div>
+      {pieces.filter((p) => p.room === r).slice(0, 2).map((p) => <PieceCard item={p} mode="plain" ratio="4 / 3" />)}
+    </section>
+  ))}
+  <section class="section surface"><div class="wrap stack"><h2>¿Te gustó alguno?</h2><p class="lead muted">Búscalo por su nombre en la tienda que te quede más cerca.</p><a class="btn" href="/b/donde-comprar">Dónde comprar</a></div></section>
+  <Contact />
+</Base>
+<style>
+  .intro { padding-top: var(--space-section); }
+  .line { padding-block: var(--space-4); }
+</style>

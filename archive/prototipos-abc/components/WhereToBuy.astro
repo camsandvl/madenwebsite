@@ -1,0 +1,18 @@
+---
+import Stores from './Stores.astro';
+import Contact from './Contact.astro';
+const steps = [
+  ['Anota el nombre', 'Cada mueble tiene el suyo. Es la forma más fácil de encontrarlo.'],
+  ['Entra a la tienda', 'En línea o en una sucursal, ve a la sección de muebles.'],
+  ['Pregunta por Maden', 'Nuestras piezas están junto a las de otras marcas. Un vendedor puede mostrarte cuáles son.'],
+];
+---
+<section class="section wrap">
+  <div class="head"><h1>Dónde comprar</h1><p class="lead muted">Vendemos por medio de tres cadenas con sucursales en todo el país.</p></div>
+  <Stores />
+</section>
+<section class="section surface"><div class="wrap">
+  <div class="head"><h2>Cómo encontrar tu mueble</h2></div>
+  <ol class="grid-3">{steps.map(([t, d], i) => <li class="stack"><h3>{i + 1}. {t}</h3><p class="muted">{d}</p></li>)}</ol>
+</div></section>
+<Contact title="¿No lo encuentras?" text="Dinos qué mueble buscas y en qué parte del país estás." />
