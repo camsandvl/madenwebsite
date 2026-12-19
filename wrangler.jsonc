@@ -1,0 +1,6 @@
+// Cloudflare deploy: the site is static. Cloudflare runs `npm run build`, then `npx wrangler deploy` uploads dist/.
+{
+  "name": "madenwebsite",
+  "compatibility_date": "2026-12-18",
+  "assets": { "directory": "./dist" }
+}
