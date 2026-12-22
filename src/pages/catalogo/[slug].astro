@@ -1,28 +1,23 @@
 ---
-// Piece detail, styled from screen 04: breadcrumb, thumbnails 96 × 96, main image 620 × 420,
+// Piece detail, styled from screen 04: breadcrumb, main image 620 × 420 (one photo per piece, so no thumbnails),
 // title 56, description 18, accordion rows 60px, "También te puede gustar" at 32.
 // No price, quantity or favorites: the site does not sell. Stores are named without links (owner's decision).
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import PieceCard from '../../components/PieceCard.astro';
-import { collections, materials, pieces, rooms, type Piece } from '../../data/pieces';
+import { pieces, rooms, tables, type Piece } from '../../data/pieces';
 import { stores, wa } from '../../data/site';
 export const getStaticPaths = () => pieces.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props as { p: Piece };
-const score = (x: Piece) => (x.room === p.room ? 2 : 0) + (x.collection && x.collection === p.collection ? 1 : 0);
+const score = (x: Piece) => (x.table === p.table ? 2 : 0) + (x.chairs === p.chairs ? 1 : 0);
 const similar = pieces.filter((x) => x.slug !== p.slug).sort((a, b) => score(b) - score(a)).slice(0, 3);
 const tag = p.exclusive ? 'Exclusivo' : rooms[p.room];
 ---
 <Base title={`${p.name} | Muebles Maden`}>
   <section class="section wrap">
-    <nav class="crumb" aria-label="Ruta"><a href="/catalogo">Catálogo</a> / <a href={`/catalogo?espacio=${p.room}`}>{rooms[p.room]}</a> / <span aria-current="page">{p.name}</span></nav>
+    <nav class="crumb" aria-label="Ruta"><a href="/catalogo">Catálogo</a> / <span aria-current="page">{p.name}</span></nav>
     <div class="cols">
-      <div class="thumbs">
-        <div class="on"><Photo src={p.photo} alt={p.name} compact /></div>
-        <div><Photo compact label="Detalle" /></div>
-        <div><Photo compact label="En casa" /></div>
-      </div>
-      <div class="main"><Photo src={p.photo} alt={p.name} label="Espacio para imagen principal del producto" note="Fotografía del mueble completo sobre fondo neutro." size="1240 × 840 px" /></div>
+      <div class="main"><Photo src={p.photo} alt={`${p.name}: ${p.text}`} /></div>
       <div class="info stack-l">
         <p class="label">{tag}</p>
         <h1>{p.name}</h1>
@@ -30,23 +25,22 @@ const tag = p.exclusive ? 'Exclusivo' : rooms[p.room];
         <a class="btn block" href={wa(`Hola, me interesa: ${p.name}.`)} target="_blank" rel="noopener">Preguntar por WhatsApp</a>
         <div class="stack buy">
           <h2 class="label">Dónde comprarlo</h2>
-          <p class="secondary">{p.stores.map((id) => stores[id].name).join(' · ')}</p>
-          <p class="secondary muted">Búscalo por su nombre, «{p.name}», en la sección de muebles.</p>
+          {p.stores?.length ? <>
+            <p class="secondary">{p.stores.map((id) => stores[id].name).join(' · ')}</p>
+            <p class="secondary muted">Búscalo por su nombre, «{p.name}», en la sección de muebles.</p>
+          </> : <p class="secondary">Escríbenos y te decimos en qué tienda encontrarlo.</p>}
         </div>
       </div>
     </div>
     <div class="rows">
-      <details>
-        <summary>Materiales y acabados</summary>
+      <details open>
+        <summary>Detalles</summary>
         <dl>
-          <div><dt>Material</dt><dd class="dato">{p.material ? materials[p.material] : 'Por confirmar'}</dd></div>
-          <div><dt>Acabados</dt><dd class="dato">{p.finishes ?? 'Por confirmar'}</dd></div>
-          {p.collection && <div><dt>Colección</dt><dd><a href={`/catalogo?coleccion=${p.collection}`}>{collections[p.collection].name}</a></dd></div>}
+          <div><dt>Mesa</dt><dd>{tables[p.table]}</dd></div>
+          <div><dt>Sillas</dt><dd>{p.chairs}</dd></div>
+          {p.size && <div><dt>Medidas</dt><dd>{p.size}</dd></div>}
+          {p.finishes && <div><dt>Acabados</dt><dd>{p.finishes}</dd></div>}
         </dl>
-      </details>
-      <details>
-        <summary>Medidas</summary>
-        <dl><div><dt>Medidas</dt><dd class="dato">{p.size ?? 'Por confirmar'}</dd></div></dl>
       </details>
       <details>
         <summary>Garantía y entrega</summary>
@@ -66,21 +60,13 @@ const tag = p.exclusive ? 'Exclusivo' : rooms[p.room];
   .crumb [aria-current] { color: var(--color-text); }
 
   .cols { display: grid; gap: var(--space-2); }
-  .thumbs { display: flex; gap: var(--space-2); order: 2; }
-  .thumbs > div { width: var(--photo-thumb); height: var(--photo-thumb); }
-  .thumbs :global(.photo) { height: 100%; padding: 0; }
-  .thumbs :global(.photo svg) { margin: 0; }
-  .thumbs .on :global(.photo) { border: var(--menu-line) solid var(--color-text); }
   .main { order: 1; }
   .main > :global(.photo) { aspect-ratio: var(--photo-main-ratio); }
-  .main :global(.photo.real), .thumbs :global(.photo.real) { background: var(--color-surface); }
-  .main :global(.photo.real img), .thumbs :global(.photo.real img) { object-fit: contain; }
   .info { order: 3; margin-top: var(--space-4); }
   h1 { font-size: var(--text-title-piece); }
   .buy { width: 100%; }
   @media (min-width: 1024px) {
-    .cols { grid-template-columns: var(--photo-thumb) minmax(0, 5fr) minmax(0, 3fr); align-items: start; }
-    .thumbs { flex-direction: column; order: 0; }
+    .cols { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); align-items: start; }
     .main { order: 0; }
     .info { order: 0; margin: 0 0 0 var(--space-4); }
     .info .btn { width: 100%; }

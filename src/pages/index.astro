@@ -14,7 +14,7 @@ import { pieces } from '../data/pieces';
 
   <section class="section wrap">
     <div class="head"><p class="label">Del taller</p><h2>Algunas de nuestras piezas</h2></div>
-    <div class="grid-3">{pieces.filter((p) => p.featured).map((p) => <PieceCard item={p} />)}</div>
+    <div class="grid-3">{pieces.filter((p) => p.featured).sort((a, b) => a.featured! - b.featured!).map((p) => <PieceCard item={p} />)}</div>
     <p class="more"><a class="btn alt" href="/catalogo">Ver el catálogo</a></p>
   </section>
 

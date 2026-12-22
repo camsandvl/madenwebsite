@@ -1,24 +1,24 @@
 ---
 // Catalog, styled from screen 03: label, 60px title, three columns with 32px gaps. Filters are dropdowns (owner's preference over the guide's pills).
+// The catalog is all dining sets, so the filters are the table's shape and the number of chairs.
 import Base from '../../layouts/Base.astro';
 import PieceCard from '../../components/PieceCard.astro';
 import Contact from '../../components/Contact.astro';
-import { collections, materials, pieces, rooms } from '../../data/pieces';
+import { pieces, tables } from '../../data/pieces';
 const filters = [
-  { key: 'espacio', label: 'Espacio', all: 'Todos', opts: Object.entries(rooms) },
-  { key: 'coleccion', label: 'Colección', all: 'Todas', opts: Object.entries(collections).map(([k, c]) => [k, c.name]) },
-  { key: 'material', label: 'Material', all: 'Todos', opts: Object.entries(materials) },
+  { key: 'mesa', label: 'Mesa', all: 'Todas', opts: Object.entries(tables) },
+  { key: 'sillas', label: 'Sillas', all: 'Todas', opts: [...new Set(pieces.map((p) => p.chairs))].sort((a, b) => a - b).map((n) => [String(n), `${n} sillas`]) },
 ];
 ---
 <Base title="Catálogo | Muebles Maden">
   <section class="section wrap">
-    <div class="head"><p class="label">Colección</p><h1>Catálogo</h1><p class="lead">Todo lo que hacemos. Elige un mueble para ver sus medidas y dónde encontrarlo.</p></div>
+    <div class="head"><p class="label">Colección</p><h1>Catálogo</h1><p class="lead">Nuestros comedores. Elige uno para verlo de cerca y preguntarnos por él.</p></div>
     <form id="filters">
       {filters.map((f) => <label><span>{f.label}</span><select name={f.key} autocomplete="off"><option value="">{f.all}</option>{f.opts.map(([k, n]) => <option value={k}>{n}</option>)}</select></label>)}
-      <p id="count" class="secondary muted" role="status">{pieces.length} muebles</p>
+      <p id="count" class="secondary muted" role="status">{pieces.length} comedores</p>
     </form>
-    <div class="grid-3">{pieces.map((p) => <div data-piece data-espacio={p.room} data-coleccion={p.collection ?? ''} data-material={p.material ?? ''}><PieceCard item={p} /></div>)}</div>
-    <div id="empty" class="stack" hidden><p class="lead">No hay muebles con esa combinación.</p><button class="btn alt" type="reset" form="filters">Quitar filtros</button></div>
+    <div class="grid-3">{pieces.map((p) => <div data-piece data-mesa={p.table} data-sillas={p.chairs}><PieceCard item={p} /></div>)}</div>
+    <div id="empty" class="stack" hidden><p class="lead">No hay comedores con esa combinación.</p><button class="btn alt" type="reset" form="filters">Quitar filtros</button></div>
   </section>
   <Contact />
 </Base>
@@ -28,7 +28,7 @@ const filters = [
   label { display: grid; gap: var(--space-1); min-width: 0; font-size: var(--text-small); font-weight: var(--weight-medium); }
   select { width: 100%; min-height: var(--touch); padding-inline: var(--space-2); border: var(--border); border-radius: var(--radius); background: var(--color-page); color: inherit; font-family: var(--font-body); font-size: var(--text-ui); font-weight: var(--weight-regular); }
   #count { padding-bottom: var(--space-1); }
-  @media (min-width: 768px) { form { grid-template-columns: repeat(3, minmax(0, 1fr)) 1fr; } #count { text-align: right; } }
+  @media (min-width: 768px) { form { grid-template-columns: repeat(2, minmax(0, 1fr)) 1fr; } #count { text-align: right; } }
 </style>
 <script>
   const form = document.querySelector<HTMLFormElement>('#filters')!;
@@ -39,7 +39,7 @@ const filters = [
   function apply() {
     let n = 0;
     items.forEach((el) => { const ok = selects.every((s) => !s.value || el.dataset[s.name] === s.value); el.hidden = !ok; if (ok) n++; });
-    document.querySelector('#count')!.textContent = n === 1 ? '1 mueble' : `${n} muebles`;
+    document.querySelector('#count')!.textContent = n === 1 ? '1 comedor' : `${n} comedores`;
     document.querySelector<HTMLElement>('#empty')!.hidden = n > 0;
     const q = new URLSearchParams(selects.filter((s) => s.value).map((s) => [s.name, s.value])).toString();
     history.replaceState(null, '', q ? `?${q}` : location.pathname);

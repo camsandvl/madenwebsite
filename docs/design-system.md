@@ -79,7 +79,7 @@ Olive and #B8B0A3 are never used for small text on light backgrounds.
 | Tag placement | Padding 6×10, inset 16 from the photo corner | Measured, Screen 03 |
 | Photo placeholder | #E7E4DC, dashed #B8B0A3, image icon (28), title Medium 16, note 14, suggested size | Guide and Screen 03 |
 | Product card | Photo box 300 tall, name 26, detail 16, "Ver detalle →" | Screen 03 |
-| Piece page | Thumbnails 96, main image 620:420, accordion rows 60 | Screen 04 |
+| Piece page | Main image 620:420, accordion rows 60 (no thumbnails: one photo per piece) | Screen 04 |
 | Store cards | 330 tall on #E7E4DC | Screen 08 |
 | Room tiles | 340 tall | Screen 11 |
 | Letter photo | 560:414 | Screen 02 |
@@ -119,6 +119,8 @@ Olive and #B8B0A3 are never used for small text on light backgrounds.
   - The set in the hero is the owner's own photo of the dining set, cut out of its white background so it stands in the arch. The owner rejected the 3D model (it looked plastic) and the drawn alternatives, and asked for the real photo. Code: `src/components/HeroComedor.astro`. Image: `public/hero/comedor.webp` (PNG fallback beside it); source in `design/fotos/hero/`.
 - Sections have a subtle intro, once, as they scroll into view: titles rise and are uncovered from the top, and every other line, card and block fades up a little, with a small stagger. The hero, the letter and the "Lo que hacemos" drawings have their own. Nothing moves with reduced motion. Code: `.rv` in `src/styles/base.css` and the script in `src/layouts/Base.astro`.
 - The catalog filters are dropdowns, not the guide's rounded pills. The pill style stays in the tokens and on `/sistema` in case it's wanted later.
-- Piece pages name the stores without linking to them.
+- Piece pages name the stores without linking to them. Until a piece's stores are confirmed, the page asks the visitor to write on WhatsApp instead.
+- The catalog is only the owner's eight dining sets (photos retouched from his, originals in `design/fotos/catalogo/`). The sample pieces and the three pieces from Screen 08 were removed. The filters are the table's shape and the number of chairs. The names (Milán, Mónaco, Holanda…) are provisional until the owner confirms the real ones.
+- Catalog cards use the photos' 3:2 shape instead of Screen 03's fixed 300px height, so the whole set shows.
 - The home stores section uses "Muestrario" instead of Screen 08's cards. It shows three overlapping swatches built from the 8-step scale (192 × 224, 32 overlap). Each is in one guide tone: #E7E4DC, #7C5B3D and #2A1F12. They show names only, with no links and no numbers.
 - The site shows no prices, quantities, favorites, search or account icons, because it does not sell.

@@ -21,7 +21,7 @@ The screens used to style each part of the site:
 | 03 | Catalog filters and product cards |
 | 04 | Piece page |
 | 07 | Contact band |
-| 08 | Stores section, and the three real piece photos |
+| 08 | Stores section (its three piece photos are no longer used) |
 | 11 | "Lo que hacemos" tiles |
 
 Screens 05, 06, 09 and 10 are not built, because they fall outside the approved layout.
@@ -51,3 +51,7 @@ Original photos for "Nuestra calidad" (1600×1200, 4:3). The site serves WebP co
 ## fotos/hero/
 
 - `comedor-recorte.png`: the owner's photo of the dining set (`3d/comedor-hero/referencia-comedor.jpeg`) with the white background removed. The site serves it as `public/hero/comedor.webp`, with `comedor.png` as a fallback.
+
+## fotos/catalogo/
+
+The owner's eight dining sets, retouched (1536×1024 PNG). The site serves WebP copies with the same names from `public/catalogo/`. The names are provisional.

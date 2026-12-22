@@ -1,7 +1,7 @@
 ---
 // Product card (screen 03). No price and no favorites: the site does not sell.
 import Photo from './Photo.astro';
-import { materials, type Piece } from '../data/pieces';
+import { summary, type Piece } from '../data/pieces';
 interface Props { item: Piece }
 const { item } = Astro.props;
 const href = `/catalogo/${item.slug}`;
@@ -12,15 +12,14 @@ const href = `/catalogo/${item.slug}`;
     {item.exclusive && <p class="tags"><span class="tag">Exclusivo</span></p>}
   </div>
   <h3><a href={href}>{item.name}</a></h3>
-  <p class="secondary">{item.detail ?? (item.material ? materials[item.material] : "")}</p>
+  <p class="secondary">{summary(item)}</p>
   <span class="link" aria-hidden="true">Ver detalle →</span>
 </article>
 <style>
   .card { position: relative; display: grid; align-content: start; justify-items: start; min-width: 0; }
-  .box { position: relative; width: 100%; height: var(--photo-card-h); }
+  /* Same 3:2 shape as the catalog photos, so the whole set shows (instead of the guide's fixed 300px height) */
+  .box { position: relative; width: 100%; aspect-ratio: 3 / 2; }
   .box > :global(.photo) { height: 100%; }
-  .box :global(.photo.real) { background: var(--color-surface); }
-  .box :global(.photo.real img) { object-fit: contain; }
   .tags { position: absolute; top: var(--tag-inset); left: var(--tag-inset); display: flex; gap: var(--space-1); }
   h3 { margin-top: var(--space-2); }
   h3 a { text-decoration: none; }
